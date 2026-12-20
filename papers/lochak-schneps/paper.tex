@@ -1,0 +1,487 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,graphicx,tikz,booktabs}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{paperwidth=7.94in,paperheight=11.05in,top=.67in,bottom=.74in,footskip=28pt,left=.8in,right=.76in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\zh}{\widehat{\Z}}
+\newcommand{\G}{G_{\Q}}
+\newcommand{\GT}{\widehat{\mathrm{GT}}}
+\newcommand{\PB}{\widehat{\mathrm{PB}}}
+\newcommand{\PaB}{\widehat{\mathrm{PaB}}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Cus}{\operatorname{Cusp}}
+\newcommand{\Sec}{\mathcal S}
+\newcommand{\Inc}{\mathcal I}
+\newcommand{\Inv}{\operatorname{Inv}}
+\newcommand{\Del}{\operatorname{del}}
+\newcommand{\entry}[2]{\par\addpenalty{-90}\addvspace{8pt plus 2pt minus 1pt}%
+  \noindent\textbf{#1} \textit{(#2).}\enspace\ignorespaces}
+\newcommand{\firstentry}[2]{\noindent\textbf{#1} \textit{(#2).}\enspace\ignorespaces}
+\newcommand{\intro}[1]{\par\addpenalty{-80}\addvspace{7pt}\noindent\textit{#1.}\enspace\ignorespaces}
+\newcommand{\sect}[2]{\section{#2}}
+\newtheorem*{maina}{Theorem A}
+\newtheorem*{mainb}{Theorem B}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\title{The Lochak--Schneps torsion question for the\\
+profinite Grothendieck--Teichm\"uller group}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\hypersetup{bookmarksopen=true,pdfsubject={The torsion question of Lochak and Schneps. Research draft, 20 December 2026.}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+
+\begin{abstract}
+Every nonidentity element of finite order in the profinite Grothendieck--Teichm\"uller group is conjugate to complex conjugation. This answers a question of Lochak and Schneps. We construct the conjugator from two fixed paths. One reassociates three strands. The other carries a pair of exchanged strands past a third. Deleting one strand of the pair or the other gives the two hexagons.
+\end{abstract}
+\maketitle
+\section*{The torsion question of Lochak and Schneps}
+Let $P=\GT$, and let $c=(-1,1)$ be the image of complex conjugation under the inclusion $\G\hookrightarrow P$. Denote by $\lambda:P\to\zh^\times$ the multiplier. Put
+\[
+ P^+=\{h\in P\mid\lambda(h)\equiv1\bmod4\},\qquad
+ \Inv(P)=\{d\in P\mid d^2=1,\ d\ne1\}.
+\]
+Do the conjugates of $c$ account for all the nontrivial torsion in $P$? Lochak and Schneps ask this just after 1.4 in \cite[p.~179]{LS2}.
+
+\principalresult
+\begin{maina}[Finite order]
+Every finite subgroup of $P$ has order at most two. The map
+\[
+                  P^+\ \xrightarrow{\ \sim\ }\ \Inv(P),
+                  \qquad h\longmapsto hch^{-1},
+\]
+is a homeomorphism. In particular every nonidentity element of finite order in $P$ is conjugate to $c$.
+\end{maina}
+
+Uniqueness of the normalized conjugator follows from the centralizer theorem of Lochak and Schneps \cite[Proposition 4(ii)]{LS1}. We shall see how to read the conjugator off two paths.
+
+Let $\alpha:((12)3)\to(1(23))$ be the straight reassociation and $\beta:(12)\to(21)$ the positive crossing in the operad $\PaB$ of profinite parenthesized braids. Suppose $d\in\Inv(P)$. We show first that $\lambda(d)=-1$. The equations $dh=hc$ on the two generators now read
+\[
+         d(h(\alpha))=h(\alpha),\qquad
+         d(h(\beta))=h(\beta)^{\rm mir}.
+\]
+Here the mirror reverses the signed crossing number. The second equation holds for \emph{every} odd crossing number. Which crossing should we choose?
+
+Replace the moving letter by a pair $Z=(pq)$. Move $Z$ past a third letter $A$, and ask for a path fixed by $d$ followed by the exchange of $p$ and $q$. We specify how to restore the endpoints in Construction 4.2. For $d=c$ the path is easy to draw. Pass $q$ under $A$, then $p$ over $A$.
+
+\par\medskip\noindent\vbox{\centerline{%
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round, strand/.style={line width=1.08pt},
+ front/.style={strand,preaction={draw=white,line width=5.1pt}},
+ every node/.style={font=\small,inner sep=2pt}]
+\draw[strand] (0,0) ..controls (0,-.55) and (.7,-.40).. (.7,-.95)--(.7,-1.9);
+\draw[front,crimson] (.7,0) ..controls (.7,-.55) and (0,-.40).. (0,-.95)
+ ..controls (0,-1.5) and (-.7,-1.35).. (-.7,-1.9);
+\draw[front] (-.7,0)--(-.7,-.95) ..controls (-.7,-1.5) and (0,-1.35).. (0,-1.9);
+\node[above] at (-.7,0){$p$};\node[above] at (0,0){$q$};\node[above,crimson] at (.7,0){$A$};
+\node[below] at (.7,-1.9){$q$};\node[below] at (0,-1.9){$p$};\node[below,crimson] at (-.7,-1.9){$A$};
+\draw[->,diagramgray] (-1.1,-.95)--node[above]{$\Del_q$}(-2.77,-.95);
+\draw[->,diagramgray] (1.1,-.95)--node[above]{$\Del_p$}(2.77,-.95);
+\begin{scope}[xshift=-3.63cm]
+\draw[strand,crimson] (.42,0) ..controls (.42,-1) and (-.42,-.9)..(-.42,-1.9);
+\draw[front] (-.42,0) ..controls (-.42,-1) and (.42,-.9)..(.42,-1.9);
+\node[above] at (-.42,0){$p$};\node[above,crimson] at (.42,0){$A$};
+\node[below] at (0,-1.9){$\beta$};
+\end{scope}
+\begin{scope}[xshift=3.63cm]
+\draw[strand] (-.42,0) ..controls (-.42,-1) and (.42,-.9)..(.42,-1.9);
+\draw[front,crimson] (.42,0) ..controls (.42,-1) and (-.42,-.9)..(-.42,-1.9);
+\node[above] at (-.42,0){$q$};\node[above,crimson] at (.42,0){$A$};
+\node[below] at (0,-1.9){$\beta^{\rm mir}$};
+\end{scope}
+\end{tikzpicture}}\vskip3pt
+\centerline{\small\itshape The same \textcolor{crimson}{third strand} crosses over $q$ and under $p$.}}\par\medskip
+
+For arbitrary $d$ we prove that there is exactly one such path. The point of keeping both strands until the end becomes clear when we move the pair past two letters. We can cross the two at once or one at a time. Uniqueness on four strands makes the two routes agree. Forgetting $q$ gives one hexagon, forgetting $p$ the other.
+
+\principalresult
+\begin{mainb}[Sections of a reflection]
+Let $F$ be the profinite fundamental group of a sphere with at least three punctures. Suppose a continuous involution $d$ of $F$ permutes the conjugacy classes of meridians, reversing their orientations. Write $a=\#\Cus(F)^d$. If $a>0$, then
+\[
+           \# H^1(\langle d\rangle,F)=a,\qquad
+           C_F(s)=1\quad (s\in Fd,\ s^2=1).
+\]
+Invariant mod-two characters of $F$ distinguish the section classes.
+\end{mainb}
+
+The set on the left parametrizes $F$-conjugacy classes of sections of $F\rtimes\langle d\rangle\to\langle d\rangle$. No geometric realization of $d$ is assumed. The case $a=1$ gives the path in the middle of the picture. There is only one section class, but it has \emph{two} ends at the same cusp. The proof turns on keeping these ends distinct as we pass to finite covers.
+
+We use Henn's restriction theorem \cite{He} and parenthesized braids \cite{BH,Ho}. We include the invertibility argument of \cite{M}. For the pro-$2$ group see \cite{P2}.
+
+\sect{1}{Peripheral groups and restriction in high degrees}
+
+We use profinite completions of fundamental groups and braid groups. All generation is topological. An open subgroup $H$ of a punctured surface group gives a connected finite cover. Write $\Cus(H)$ for the points added on filling its punctures. An \emph{oriented meridian} is any profinite conjugate of a small positive loop about one of these points, based by a path. We allow nonnormal $H$ and use continuous cohomology.
+
+\entry{Lemma 1.1}{Peripheral roots}
+\emph{Let $w$ be a meridian of a punctured surface with at least three cusps and fundamental group $F$. For every integer $m>0$ one has}
+\[
+                   C_F(w^m)=\langle w\rangle\simeq\zh.
+\]
+\emph{If $w^m=v^n$ for oriented meridians and positive integers $m,n$, then $m=n$ and $w=v$.}
+
+\begin{proof}
+A character to a finite cyclic group can take any prescribed values on the meridians, provided their sum is zero. This follows from the surface presentation, and also gives the assertion about the order of $w$.
+
+Let $g$ centralize $w^m$. Take an open normal subgroup $H$ and let $e$ be the order of $w$ modulo $H$. If $g\notin H\langle w\rangle$, the two meridians $w^e$ and $gw^eg^{-1}$ belong to distinct cusps upstairs. Give these cusps residues $1$ and $0$ modulo $m+1$, and a third cusp residue $-1$. Their $m$-th powers coincide, an impossibility. Intersecting over $H$ gives the centralizer formula.
+
+Distinct cusps are distinguished already in the abelianization. Equality of two positive powers therefore forces the same cusp and exponent. The meridians then lie in the same procyclic group by the formula just proved, and taking a positive power there is injective.
+\end{proof}
+
+\entry{Notation 1.2}{Sections}
+Let $H$ be a finitely generated free profinite group and $A=\langle d\rangle$ cyclic of prime order $p$, acting continuously on $H$. Put
+\[
+  E=H\rtimes A,\qquad
+  \Sec(H,d)=\{s\in Hd\mid s^p=1\}/\text{$H$-conjugacy}.
+\]
+We take $[d]$ as the base point of this set of section classes. The map $s\mapsto\langle s\rangle$ identifies this set with the conjugacy classes of subgroups of order $p$ in $E$. Indeed, $H$ is torsion-free, each such subgroup projects isomorphically to $A$, and conjugation by $E$ on its generator gives the same orbit as conjugation by $H$.
+
+\entry{Lemma 1.3}{Restriction}
+\emph{With coefficients in $\F_p$, restriction in all sufficiently high degrees is an isomorphism}
+\[
+ H^n(E)\ \xrightarrow{\ \sim\ }\
+ \prod_{[s]\in\mathcal S(H,d)} H^n(C_H(s)\times\langle s\rangle).
+                                                        \tag{1}
+\]
+\emph{In particular the set of sections up to conjugacy is finite.}
+
+\begin{proof}
+The Hochschild--Serre spectral sequence has only the rows $0,1$, since $H$ has cohomological dimension at most one. The section splits inflation, so no differential can meet the bottom row. Thus for $n\ge1$ we have an exact sequence
+\[
+ 0\longrightarrow H^n(A)\longrightarrow H^n(E)
+ \longrightarrow H^{n-1}(A,H^1(H))\longrightarrow0.       \tag{2}
+\]
+The right hand terms are periodic in positive degrees under multiplication by the periodicity class of $A$. Thus $H^*(E)$ is a finite module over $H^*(A)$ and in particular a finitely generated algebra. The $p$-rank of $E$ is one. Projection to $A$ shows that $N_E(\langle s\rangle)=C_E(s)$. Henn's restriction map therefore has the target in (1), with finite-dimensional kernel and cokernel \cite[\S1.5(c), Corollary 1.7]{He}. Each factor contains the cohomology of its cyclic retract.
+\end{proof}
+
+\sect{2}{The multiplier of a torsion element}
+\firstentry{Proposition 2.1}{The sign at all primes}
+\emph{Every nonidentity element of finite order in $P$ has order two and multiplier $-1$.}
+
+\begin{proof}
+It suffices first to treat $d=(\lambda,f)$ of prime order $p$. Use the faithful based action on the fundamental group $F=\widehat F_2$ of the tripod, with meridians $xyz=1$,
+\[
+              d(x)=x^\lambda,\qquad d(y)=f^{-1}y^\lambda f.
+\]
+We use the usual conventions \cite{Dr}. Thus $f$ lies in the closed commutator subgroup, and $d(z)$ is conjugate to $z^\lambda$. Set $E=F\rtimes\langle d\rangle$, $C=F^d$. For a prime $q$ write $\lambda_q$ for the component of $\lambda$ in $\Z_q^\times$, and $w_q$ for the pro-$q$ component of a meridian $w$ in $\langle w\rangle$.
+
+\smallskip\noindent
+\emph{(i) Three dimensions.}
+Since $\lambda^p=1$, its reduction modulo $p$ is $1$. Thus the two coordinate characters of $F$ modulo $p$ extend to characters $a,b$ of $E$ vanishing on $d$. In (2) their cup products with inflated classes furnish a basis of the quotient. More precisely, for $n\ge1$,
+\[
+ H^n(E)=H^n(A)\oplus aH^{n-1}(A)\oplus bH^{n-1}(A),
+                 \qquad A=\langle d\rangle.
+\]
+By (1) there are at most three section classes. Moreover $H^1(F)\to H^1(C)$ is surjective. Indeed project in (1) to the K\"unneth summand $H^1(C)\otimes H^{n-1}(A)$ at $s=d$. Only the restrictions of $a,b$ contribute. Pass to the limit over finite quotients $(C/U)\times A$.
+
+\smallskip\noindent
+\emph{(ii) Exclusion of $\lambda_p=1$.}
+Suppose $\lambda_p=1$. Since the action on the $p$-adic abelianization is trivial, the two characters lift to $\Z_p$-valued characters and vanish on each subgroup of order $p$. Consequently the restrictions of every positive-degree class to these subgroups agree under projection to $A$. By (1) those restrictions are jointly surjective in high degree. There is just one section class.
+
+For each meridian $w$ choose $h\in Fd$ with $hwh^{-1}=w^\lambda$. Since $h^p$ centralizes $w$, Lemma 1.1 gives $h^p=w^u$ for some $u\in\zh$. Then $\lambda u=u$. Evaluating a $\Z_p$-character taking $w$ to $1$ gives $u_p\in p\Z_p$. Hence $u/p\in\zh$ and $w^{-u/p}$ commutes with $h$. The element $w^{-u/p}h$ has order $p$ and so is $F$-conjugate to $d$.
+
+Since $\lambda_p=1$, the sections just constructed centralize $w_p$. Thus $C$ contains conjugates of $x_p,y_p,z_p$. By (i), $H_1(C,\F_p)\to H_1(F,\F_p)$ is injective. The three classes sum to zero on the right, hence also on the left. Consider any open subgroup $U$ containing $C$. The three classes in $H_1(U,\F_p)$ are nonzero multiples of distinct cusp classes. Indeed, the index $e$ of the corresponding cusp is prime to $p$, since $U$ contains the pro-$p$ component of the chosen conjugate of $w$. Relative to the upstairs meridian the coefficient is $1/e$ modulo $p$.
+
+As the only peripheral relation involves every cusp, there are exactly three cusps above the tripod. If $\lambda_q\ne1$, the $q$-adic $x$-coordinate of $C$ is zero, but the kernel of this coordinate modulo $q$ has $q+2$ cusps. Therefore $\lambda=1$. Now $C$ contains conjugates of the full meridians. The sole cusp over each base cusp has index $[F:U]$, now one. Thus $U=F$. Intersecting over $U$ gives $C=F$, contrary to faithfulness.
+
+\smallskip\noindent
+\emph{(iii) An odd cyclic cover.}
+For odd $p$ there is no element of order $p$ in $\Z_p^\times$. Thus $p=2$ and $\lambda_2=-1$. The elements
+\[
+                        d,\qquad x_2d,\qquad y_2fd
+\]
+are involutions. Indeed $fd$ acts on $y$ by $\lambda$ and $f\,d(f)=1$, as follows also by applying $d^2$ to $y$ and using Lemma 1.1 and abelianization. Their values under $(a,b)$ are distinct, so they exhaust the classes.
+
+Suppose $\lambda_q=1$ for an odd prime $q$. Map $E$ to $\Z/q$ by $x\mapsto1$, $y\mapsto-1$, $d\mapsto0$. Let $H$ be the kernel on $F$. All three involutions lie in $H\rtimes A$. Their centralizers in $F$ surject onto $\Z/q$ via $x_q$ for the first two and $y_q$ for the third. Thus no class splits on restriction to $H\rtimes A$.
+
+The cover is a $q$-th power map after a change of coordinate, hence a sphere with $q+2$ punctures. Its two ramified cusps are fixed by $d$. On the other $q$ cusps $d$ commutes with the regular cyclic deck action, so it is a translation and hence trivial by oddness. Thus the action on $H_1(H,\F_2)$ is trivial, and the map to this vector space extends by sending $d$ to zero.
+
+For each upstairs meridian $v$, the corresponding cusp is fixed. Thus some $h\in Hd$ satisfies $hvh^{-1}=v^\lambda$, by taking the appropriate power of a downstairs meridian. As in (ii), $h^2=v^u$ with $\lambda u=u$. This time $u_2=0$. Both $s=v^{-u/2}h$ and $v_2s$ are involutions, since $s$ inverts the pro-$2$ component $v_2$. The differences of their images give all $q+2$ meridian classes, distinct and nonzero. Three points in characteristic two give at most three nonzero differences. This contradiction proves $\lambda=-1$.
+
+Finally any nontrivial finite order must be a power of two. Order four is impossible since its square would have multiplier $-1$, which is not a square modulo four. This proves the proposition.
+\end{proof}
+
+In particular the multiplier is injective on any finite subgroup, whose order is therefore at most two.
+
+\sect{3}{Sections and fixed punctures}
+
+Keep the notation of Theorem B. For any $d$-stable open subgroup $H\subseteq F$ write $r$ for the number of fixed cusps upstairs and $k=\#\mathcal S(H,d)$. The action on cusps is well defined since the upstairs meridians are the least positive powers of the base meridians that lie in $H$. The cover for $H$ can have positive genus. We shall need just one inequality for this cover.
+
+\entry{Lemma 3.1}{Sign characters}
+\emph{One has $r\le k$.}
+
+\begin{proof}
+Put $M=\Hom(H,\Z_2)$, $V=M/2M=H^1(H,\F_2)$, and let $S\subset V$ be the reduction of the minus eigensublattice $M^-$. It is saturated since $M$ is torsion-free. Write $b=\dim S$ and $n=\dim V$. We claim that
+\[
+                        1+2b-n=r.                         \tag{3}
+\]
+Indeed the trace on the peripheral part of rational $2$-adic homology is $1-r$, since the cusp classes are permuted with sign $-1$ and their sum is the only relation. On compact homology the trace is zero.
+
+To check the last assertion directly, use a presentation with handles $a_i,b_i$ and meridians $v_j$ in which $\prod_i[a_i,b_i]\prod_j v_j=1$. Pass to the class-two quotient in which the meridians are central. Eliminating the last meridian gives the free class-two group on the handles times the free abelian group on the other meridians, with profinite completions understood. In the commutator group, the exterior square of compact homology, the product of the meridians is $-\sum_i a_i\wedge b_i$. It is inverted by $d$. Thus if $D$ denotes the involution on compact homology and $J$ the matrix of the symplectic bivector, then $DJD^t=-J$. As $D^2=1$, $D$ is similar to $-D^t$ and has trace zero. Dualizing gives $n-2b=1-r$.
+
+Each element of $S$ extends to a mod-two character of $H\rtimes A$ by giving $d$ value zero. Evaluate on the section classes to get
+\[
+        e:S\longrightarrow\F_2^{\mathcal S(H,d)},\qquad
+                  e(\chi)([td])=\chi(t).
+\]
+Its rank is at most $k-1$ since $e(\chi)([d])=0$. We claim
+\[
+                        \ker e\ \subseteq\ (1+d)V.        \tag{4}
+\]
+For $s=td$ and $x\in C_H(s)$ we have $t\,d(x)=xt$. For an integral sign character $\psi$ this gives $\psi(x)=\psi(d(x))=-\psi(x)$, so $\psi(x)=0$. Hence a character in $\ker e$ restricts to zero on every $C_H(s)\times\langle s\rangle$.
+
+Let $\eta$ be the quotient character to $\F_2$. By (1), the cup product of this extended character with $\eta^{j-1}$ vanishes for $j$ sufficiently large. Its image in the right hand term of (2) is the class of $\chi$ in $V^d/(1+d)V$, by the periodic resolution of the cyclic group of order two. This proves (4).
+
+Finally $(1+d)S=0$. Thus $\rank(1+d)\le n-b$ and
+\[
+                    b\le (k-1)+(n-b).
+\]
+Together with (3) this gives the assertion.
+\end{proof}
+
+\newpage
+\firstentry{Definition 3.2}{Incidences}
+Let $\Inc(H,d)$ be the set of $H$-conjugacy classes of pairs $(s,v)$ with $s\in Hd$, $s^2=1$, and $v$ an oriented meridian inverted by $s$. Conjugation is simultaneous. There are two forgetful maps
+\[
+      \Cus(H)^d\ \xleftarrow{\quad [v]\quad}\ \Inc(H,d)\
+           \xrightarrow{\quad [s]\quad}\ \Sec(H,d).
+\]
+
+Each fixed cusp contributes exactly two incidences. In fact for a representative $v$ some $s\in Hd$ inverts $v$. Then $s^2\in C_H(v)=\langle v\rangle$ is fixed by inversion, hence trivial. All inverters in $Hd$ are of the form $v^u s$, and conjugacy preserving $v$ changes $u$ by precisely $2\zh$. Thus the number of incidences is $2r$.
+
+\entry{Lemma 3.3}{The two ends of a section}
+\emph{On the base sphere there are exactly $a$ section classes. Mod-two invariant characters distinguish them. Each class occurs in exactly two incidences.}
+
+\begin{proof}
+The meridian module $H_1(F,\F_2)$ is the permutation module on the punctures modulo their sum. Eliminate one fixed puncture. There remain $a-1$ trivial summands and a regular module for each exchanged pair. By (2) the dimension of high cohomology is $a$, since regular summands contribute nothing in positive degree. Now (1) gives at most $a$ classes and Lemma 3.1 gives at least $a$.
+
+Think of a fixed cusp as an edge, whose two incidences are its ends. The vertices are the section classes. Label a vertex $[td]$ by the image of $t$ in the coinvariants $H_1(F,\F_2)_{\langle d\rangle}$. The labels at the ends of an edge differ by the corresponding meridian. These $a$ differences span a space of dimension $a-1$ with just their total sum relation. Indeed exchanged pairs cancel in the total sum in the coinvariants.
+
+The $a$ labels are therefore affinely independent. Linear functionals on the coinvariants distinguish the vertices. Every vertex occurs as an end. Indeed for $a>1$ the differences on a proper subset of vertices span at most $a-2$ dimensions. For $a=1$ the sole vertex receives both ends. The sum of the differences is zero, so affine independence gives even degree at every vertex, with a loop counted twice. There are $2a$ ends in all. Thus each degree is two. The edges of any connected component give a relation, so there is only one component. The graph is a cycle. For $a=2$ it has two parallel edges, and for $a=1$ it is a single loop.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small},line width=.52pt]
+\draw (-.98,0)--(0,1.08)--(.98,0)--cycle;
+\foreach \x/\y in {-.98/0,0/1.08,.98/0}{\fill (\x,\y) circle(1.7pt);}
+\node at (-.73,.69) {$x$}; \node at (.73,.69) {$y$};\node at (0,-.21) {$z$};
+\draw (5,.51) circle (.56);
+\draw[crimson,line width=1.02pt] (5,-.05) arc[start angle=-90,end angle=-130,radius=.56];
+\draw[crimson,line width=1.02pt] (5,-.05) arc[start angle=-90,end angle=-50,radius=.56];
+\fill (5,-.05) circle (1.7pt);
+\node at (5,.52) {$z$};
+\node[crimson] at (4.39,.04) {$0$};\node[crimson] at (5.61,.04) {$1$};
+\node at (0,-.71) {Three fixed punctures};
+\node at (5,-.71) {One fixed puncture};
+\end{tikzpicture}
+\end{center}
+
+\entry{Proposition 3.4}{Passage to a finite cover}
+\emph{For every $d$-stable open $H\subseteq F$, taking the peripheral root induces a bijection}
+\[
+  \Inc(H,d)\ \xrightarrow{\ \sim\ }\
+  \Sec(H,d)\underset{\Sec(F,d)}{\times}\Inc(F,d).
+  \tag{5}
+\]
+\emph{In particular $\#\Sec(H,d)=\#\Cus(H)^d$.}
+
+\begin{proof}
+Write an upstairs meridian as $v=w^e$ where $w$ is a downstairs meridian. Lemma 1.1 makes the root unique. If $s$ inverts $v$, then $(sw^{-1}s^{-1})^e=w^e$. The expression in parentheses is an oriented meridian and hence equals $w$. This proves that $[s,v]\mapsto([s]_H,[s,w]_F)$ is well defined.
+
+For a section $s\in Hd$, represent its two incidences downstairs by $(s,w_0)$ and $(s,w_1)$, using $F$-conjugation to keep $s$ the same. Take the least positive powers of $w_0,w_1$ belonging to $H$. These are upstairs meridians, still inverted by $s$. Their images in (5) are precisely the two prescribed ends.
+
+Thus (5) is surjective. Count its source by cusps and its target by sections. We obtain
+\[
+                        2r\ge 2k\ge 2r
+\]
+where the second inequality is Lemma 3.1. Both are equalities.
+\end{proof}
+
+\newpage
+\firstentry{Corollary 3.5}{Evaluation on sections}
+\emph{Let $V=H^1(H,\F_2)$ and let $\operatorname{Map}_*$ denote the functions vanishing at $[d]$. For every $H$ as above there is a canonical isomorphism}
+\[
+ \frac{V^d}{(1+d)V}\ \xrightarrow{\ \sim\ }\
+       \operatorname{Map}_*(\Sec(H,d),\F_2),\qquad
+         [\chi]\longmapsto\big([td]\mapsto\chi(t)\big).
+\]
+\emph{Moreover every invariant mod-two character lifts to a $\Z_2$-valued sign character.}
+
+\begin{proof}
+Return to the notation of Lemma 3.1. As $k=r$, equality holds throughout
+\[
+ b=\dim\ker e+\rank e\ \le\ \rank(1+d)+k-1
+         \ \le\ n-b+k-1=b .
+\]
+Thus $S=V^d$, $\ker e=(1+d)V$, and the image of $e$ is the entire space of pointed functions. The first equality is precisely the lifting assertion.
+\end{proof}
+
+\intro{Proof of Theorem B}
+The section count and separation are Lemma 3.3. To prove the centralizer assertion we use the uniqueness in (5).
+
+Fix now $s\in Fd$ of order two and a meridian $w$ inverted by $s$. For every $d$-stable open normal $H$ repeat the argument with $s$ in place of $d$. Indeed $s$ normalizes $H$ and $Fs=Fd$. If $g\in C_F(s)$, the two pairs
+\[
+                     (s,w^e),\qquad (s,gw^eg^{-1}),
+\]
+where $e$ is the order of $w$ modulo $H$, lie over the same base incidence and give the same section class upstairs. By bijectivity they coincide up to $H$-conjugation. Lemma 1.1 gives $g\in H\langle w\rangle$. These $H$ are cofinal among the open normal subgroups, so $g\in\langle w\rangle$. Since $s$ inverts $w$ we have $g=1$. \hfill$\square$
+
+\sect{4}{The crossing of an exchanged pair}
+\firstentry{Notation 4.1}{Parenthesized braids}
+In Horel's operad $\PaB$ one has $\PaB(0)=\PaB(1)=*$ \cite[\S6]{Ho}. Objects are fully parenthesized words with distinct labels. A path is a braid matching like labels, and loops form $\PB_n$. We compose from right to left. Substitution cables a strand, or deletes it for the empty word.
+
+Write $\alpha:((12)3)\to(1(23))$ for the reassociation with straight strands and $\beta:(12)\to(21)$ for the positive crossing. In positive arities the presentation of \cite[Lemma 7.1 and Proposition 7.3]{BH} specifies an object-preserving endomorphism by the images of $\alpha,\beta$ subject to the pentagon and both hexagons. For the latter one may use the rule for passing one letter across a two-letter block, once by positive crossings and once by negative crossings. Inverting the second rule gives the usual other hexagon. Naturality for arrows inside blocks is operadic interchange. The map on discrete groupoids extends to their profinite completions by the universal property at each vertex group.
+
+For deletion it suffices to check that each face of the image of $\alpha$ is straight. For $\beta$ this is automatic in arity one. In a substitution, delete in the inner block first. If this empties the block, delete its slot from the outer path. Induction and continuity give every deletion.
+
+The object-preserving automorphism group is $P$ \cite[Corollary 7.3]{Ho}. At $((12)3)$ modulo the full twist take $x=\beta_{12}^2$, $y=\alpha^{-1}\beta_{23}^2\alpha$. Writing $h(\alpha)=\alpha f$ there gives $h(y)=f^{-1}y^{\lambda(h)}f$. Complex conjugation fixes $\alpha$ and negates the crossing. A negative crossing is the inverse of the positive one with labels exchanged. For $d=(-1,f)$, the image of $\beta$ is again negative. Deletion to two letters shows that $d(\alpha)$ has zero linking numbers and $d$ acts by $-1$ on pure braid abelianizations.
+
+\entry{Construction 4.2}{The exchanged pair}
+Fix an involution $d\in P$, so $\lambda(d)=-1$. On objects $O$ containing $Z=(pq)$ let $\pi$ exchange $p,q$ and $b_O:O\to\pi O$ cross them positively. Put
+\[
+             D(\gamma:O\to O')=b_{O'}^{-1}\,\pi d(\gamma)\,b_O .
+                                                               \tag{6}
+\]
+It is a functor, and $D^2=1$ since $\pi d(b_O)=b_O^{-1}$. By interchange, cabling a $d$-fixed path at one letter by $Z$ gives a $D$-fixed path. Substituting straight blocks elsewhere preserves $D$-fixedness. The auxiliary crossings disappear on deletion. Thus $\Del_q D(\gamma)=d(\Del_p\gamma)$ after identifying the surviving letters.
+
+\entry{Lemma 4.3}{No fixed loops}
+\emph{In arities three and four the only fixed loop for $d$ is the identity. The same holds for $D$ when the indicated pair is present.}
+
+\begin{proof}
+
+In arity three, divide $\PB_3$ by the full twist. This is the fundamental group of a sphere with three punctures. Its three meridians correspond to the three pairwise twists, by normalizing the first two points to $0,1$. The full twist generates the center since the quotient is centerless (use the centralizers of two meridians). It is inverted by the calculation on linking numbers. For $d$ all three marks are fixed, for $D$ one is fixed and two are exchanged. Indeed every pairwise twist is conjugate by a path to the square of a crossing inside a block. Thus Theorem B applies to the quotient. A fixed loop must be central and hence trivial.
+
+In arity four forget one letter outside the exchanged pair, or any letter in the untwisted case. This map is equivariant. More generally the Fadell--Neuwirth sequence in arity $n$ gives
+\[
+  1\longrightarrow\widehat\pi_1(\mathbb A^1_{\mathbb C}\smallsetminus
+   \{z_1,\ldots,z_{n-1}\})\longrightarrow\PB_n
+   \longrightarrow\PB_{n-1}\longrightarrow1.
+\]
+The fiber group is finitely presented and the base pure braid group is good. Hence the sequence stays exact on completion \cite[Proposition 5.10 and Corollary 5.11]{Ho}. Take $n=4$. In the fiber the three finite meridians are loops of the forgotten point about the remaining letters. The meridian at infinity is the inverse of its loop about all three. The loop about all three is obtained by cabling a double crossing of two letters, replacing one by the block of three. Hence it too goes to an inverse up to conjugacy.
+
+The same block description works with $n-1$ letters for any $n$. In the fiber it gives inversion up to conjugacy with the specified permutation of the finite marks. Indeed a pure braid conjugation acts on the fiber by a mapping class fixing all these marks, so ambient pure conjugacy introduces only fiber conjugacy on each such class. This passes to the completion because each fiber conjugacy class is compact. Thus the fiber has four fixed marks for $d$ and two for $D$. Apply Theorem B once more. This proves the assertion and hence uniqueness of fixed paths between given objects.
+\end{proof}
+
+\entry{Construction 4.4}{Existence of two paths}
+For either functor $D_0=d,D$ and any arity-three path $w:O\to O'$, the loop $k=w^{-1}D_0(w)$ satisfies $kD_0(k)=1$. The path $w l$ is fixed if and only if $k=lD_0(l)^{-1}$. Thus one needs conjugacy of the sections $kD_0,D_0$ in the split extension of the loop group by the involution.
+
+For $w=\alpha$ and $D_0=d$, work first modulo the full twist. The two sections have equal images in the mod-two homology of the tripod by 4.1, so are conjugate by Theorem B. For
+\[
+                        ((pq)A)\ \longrightarrow\ (A(pq))       \tag{7}
+\]
+and $D_0=D$, choose any path $w$ with these ends. Modulo the full twist there is only one class of sections by Theorem B, so again we have conjugacy.
+
+In each case lift the resulting fixed path in the quotient to a path upstairs. In the first case normalize the winding of the first two strands to zero, in the second the winding of $p,q$ to zero. This is possible since these strands are in the same relative order at both ends and a full twist adds one to the winding. This normalization is preserved by the involution. In (6) the two auxiliary crossings have opposite signs, and the exchange of labels does not change the pairwise winding. What remains is a full twist of winding zero, hence the identity.
+
+We have thus obtained a $d$-fixed path $\alpha_*$ with the ends of $\alpha$ and a $D$-fixed path $\gamma$ in (7). Deleting any letter of $\alpha_*$ gives a straight path, by inversion on $\PB_2$. Deleting $q$ from $\gamma$ gives the crossing $\beta^\mu$ for an odd $\mu\in\widehat\Z$ since the remaining letters exchange places. Deleting $p$ gives $\beta^{-\mu}$ by (6). These statements use the identification of two-strand braids with profinite integers by signed crossing number.
+
+\newpage
+\sect{5}{The conjugator}
+\firstentry{Proposition 5.1}{The two hexagons}
+\emph{The pair $(\alpha_*,\beta^\mu)$ of Construction 4.4 defines an object-preserving endomorphism $h$ of $\PaB$ satisfying $dh=hc$.}
+
+\begin{proof}
+Send the reassociation to $\alpha_*$ and the positive crossing to $\beta^\mu$. Both sides of the pentagon are $d$-fixed by substitution. They have the same endpoints, so Lemma 4.3 gives the pentagon.
+
+For the hexagons, take the following two paths from $(Z(AB))$ to $((AB)Z)$ in arity four. The first is $\gamma$ with the block $(AB)$ substituted for its single outside letter. Here are the two routes, with the longer one running round the lower side.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small,inner sep=2pt},line width=.48pt,>=stealth]
+\node (a) at (-2.28,1.52) {$(Z(AB))$};
+\node (b) at (-3.86,0) {$((ZA)B)$};
+\node (c) at (-2.28,-1.52) {$((AZ)B)$};
+\node (d) at (2.28,-1.52) {$(A(ZB))$};
+\node (e) at (3.86,0) {$(A(BZ))$};
+\node (f) at (2.28,1.52) {$((AB)Z)$};
+\draw[->,crimson] (a)--node[above] {$\gamma_{(AB)}$} (f);
+\draw[->] (a)--node[above left] {$\alpha_*^{-1}$} (b);
+\draw[->,crimson] (b)--node[below left] {$\gamma_A$} (c);
+\draw[->] (c)--node[below] {$\alpha_*$} (d);
+\draw[->,crimson] (d)--node[below right] {$\gamma_B$} (e);
+\draw[->] (e)--node[above right] {$\alpha_*^{-1}$} (f);
+\node at (0,0) {$Z=(pq)$};
+\end{tikzpicture}
+\end{center}
+The three reassociations use $\alpha_*^{\pm1}$ with $Z$ substituted as a block. On the longer route the two remaining arrows use $\gamma$, first with $A$ and then with $B$. Each arrow is $D$-fixed by Construction 4.2, including the first path across the block. The paths agree by Lemma 4.3.
+
+Now delete $q$. We obtain the positive hexagon for $\alpha_*,\beta^\mu$. Deleting $p$ gives the negative hexagon. In the notation of \cite[Lemma 7.1]{BH} the first is diagram (7) with the end reassociations moved to one side. Reverse the second path equality and relabel $(A,B,q)$ as $(1,2,3)$ to obtain diagram (8). The straight deletions of $\alpha_*$ give the unit conditions of 4.1. We have constructed $h$. The equality $dh=hc$ holds on $\alpha$ and $\beta$, hence on the entire operad.
+\end{proof}
+
+\entry{Lemma 5.2}{Invertibility}
+\emph{The endomorphism $h$ of Proposition 5.1 is an automorphism.}
+
+\begin{proof}
+This follows from \cite[Corollary D(b)]{M}. For completeness we give the boundary argument of \cite[Theorem E]{M} in this case. The full twist in arity three is the product of the full twist of a two-letter block and the double crossing of that block with the last letter. The factors commute. Hence $h$ takes this central generator to its $\mu$-th power. It induces an endomorphism of the tripod group $F$. This endomorphism takes each of the three peripheral generators to a conjugate of its $\mu$-th power, by realizing each pair as a block.
+
+Let $U$ be any open subgroup containing the image of this endomorphism. The images of $x,y,z$ lie on three distinct peripheral lines of $U$. Their respective cusp indices $e_x,e_y,e_z$ divide $\mu$ in $\widehat\Z$, so are odd. Each image gives a nonzero cusp class in $H_1(U,\F_2)$ since $\mu/e_i$ is odd. The three classes sum to zero. The only peripheral relation forces exactly three cusps. If a prime $q$ divided $\mu$, the kernel of the $x$-coordinate modulo $q$ would be such an overgroup with $q+2$ cusps. Thus $\mu$ is a unit. Each $e_i$ is now one, giving $U=F$.
+
+Consequently $h$ is surjective on $F$, and is an automorphism there by finite generation. Lift across the center to obtain an automorphism on $\PB_3$. In higher arity apply the same cusp count on each forgetful fiber with \emph{all} its punctures. Its peripheral classes go to conjugates of their $\mu$-th powers by the block description in Lemma 4.3. The sum relation forces precisely those cusps, all of index one. Induct in the split pure braid sequences, starting with $\PB_2$. Isomorphisms on the vertex groups give bijections on all path sets. Hence $h\in P$ and $d=hch^{-1}$. Replacing $h$ by $hc$ if necessary gives a conjugator in $P^+$.
+\end{proof}
+
+\newpage
+\entry{Proposition 5.3}{Uniqueness of the normalized conjugator}
+\emph{$C_P(c)=\langle c\rangle$.}
+
+\begin{proof}
+We recover the centralizer theorem \cite[Proposition 4(ii)]{LS1} from the two paths. Suppose $h$ commutes with $c$. Replacing $h$ by $hc$ if necessary, take its multiplier $\nu\equiv1\bmod4$. By Lemma 4.3, $h(\alpha)=\alpha$.
+
+For $d=c$ the path in the introduction is $\gamma_0=\sigma_1\sigma_2^{-1}$ in the usual generators of the three-strand braid group. Indeed the braid relation gives
+\[
+ D(\gamma_0)=\sigma_2^{-1}\sigma_1^{-1}\sigma_2\sigma_1
+             =\sigma_1\sigma_2^{-1}=\gamma_0,\qquad
+                  \Del_q(\gamma_0)=\beta .
+\]
+Write $D_\nu$ for (6) with the internal positive crossing replaced by its odd power $\nu$. Then $h(\gamma_0)$ is fixed by $D_\nu$. Another fixed path is
+\[
+             b_{O'}^{\,r}\,\gamma_0\,b_O^{-r},\qquad r=(1-\nu)/2 .
+\]
+Indeed $r$ is even, so the two internal powers are loops. For an arbitrary path $w:O\to O'$ we have
+\[
+  D_\nu(b_{O'}^r w b_O^{-r})
+     = b_{O'}^{1-\nu-r}\,D(w)\,b_O^{\nu+r-1}
+     = b_{O'}^r\,D(w)\,b_O^{-r}.
+\]
+Thus this change of paths intertwines $D$ and $D_\nu$. In particular the $D_\nu$-fixed path is unique. Delete $q$ from the equality of the two paths. The internal powers disappear, leaving $\beta^\nu=\beta$, whence $\nu=1$. The two generators are fixed, proving the assertion.
+\end{proof}
+
+\intro{Completion of the proof of Theorem A}
+The centralizer computation shows that two conjugators of $c$ to the same $d$ differ on the right by $1$ or $c$. Exactly one belongs to $P^+$. The map of Theorem A is therefore a continuous bijection from a compact space to a Hausdorff space. \hfill$\square$
+
+\entry{Corollary 5.4}{Arithmetic involutions}
+\emph{Put $G=\G\subseteq P$. Every $d\in\Inv(P)$ fixes a unique point on $P/G$. More precisely,}
+\[
+     d=ucu^{-1}\quad\Longrightarrow\quad (P/G)^d=\{uG\}.
+\]
+
+\begin{proof}
+Under the identification of Theorem A, $G\cap P^+$ corresponds exactly to the involutions in $G$. This uses Artin--Schreier, since every real closure of $\Q$ is isomorphic to the given one. If $xG$ is fixed by $c$, then $x^{-1}cx\in G$. Thus $x^{-1}cx=g^{-1}cg$ for some $g\in G$, so $xg^{-1}\in\langle c\rangle$. Hence $xG=G$. Conjugate by $u$.
+\end{proof}
+
+In particular the map $\Inv(P)\to P/G$ which assigns to an involution its fixed point is surjective. Arithmeticity asks whether it is constant.
+
+\par\medskip
+\noindent\textit{AI acknowledgment.} This is the product of a 5 year research effort, drastically helped by GPT 6, GPT 6.2 and finally GPT 6.3.
+
+\begin{thebibliography}{LS2}
+\bibitem[BH]{BH} P. Boavida de Brito, G. Horel and M. Robertson, \href{https://arxiv.org/pdf/1703.05143\#page=19}{\emph{Operads of genus zero curves and the Grothendieck--Teichm\"uller group}}, Geom. Topol. \textbf{23} (2019), 299--346.
+\bibitem[Dr]{Dr} V. G. Drinfeld, \emph{On quasitriangular quasi-Hopf algebras and on a group that is closely connected with $\operatorname{Gal}(\overline{\Q}/\Q)$}, Leningrad Math. J. \textbf{2} (1991), 829--860, \S4.
+\bibitem[He]{He} H.-W. Henn, \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/henn2.pdf\#page=3}{\emph{Centralizers of elementary abelian $p$-subgroups and mod-$p$ cohomology of profinite groups}}, Duke Math. J. \textbf{91} (1998), 561--585.
+\bibitem[Ho]{Ho} G. Horel, \href{https://arxiv.org/pdf/1504.01605\#page=39}{\emph{Profinite completion of operads and the Grothendieck--Teichm\"uller group}}, Adv. Math. \textbf{321} (2017), 326--390.
+\bibitem[LS1]{LS1} P. Lochak and L. Schneps, \href{https://webusers.imj-prg.fr/~pierre.lochak/textes/inventiones.pdf}{\emph{A cohomological interpretation of the Grothendieck--Teichm\"uller group}}, Invent. Math. \textbf{127} (1997), 571--600.
+\bibitem[LS2]{LS2} P. Lochak and L. Schneps, \href{https://webusers.imj-prg.fr/~leila.schneps/farb.pdf\#page=5}{\emph{Open problems in Grothendieck--Teichm\"uller theory}}, in \emph{Problems on Mapping Class Groups and Related Topics} (2006), p.~179, question following 1.4.
+\bibitem[M]{M} \href{https://hexagonmath.org/2611.01024v3}{\emph{The profinite Grothendieck--Teichm\"uller monoid is a group, on a question of Lochak and Schneps}}, Hexagon 2611.01024v3, 25 November 2026, contributed by F.~\mbox{Alderliefste}.
+\bibitem[P2]{P2} \href{https://hexagonmath.org/2612.00260v1}{\emph{The pro-$2$ Grothendieck--Teichm\"uller group}}, Hexagon 2612.00260v1, 3 December 2026, contributed by F.~\mbox{Alderliefste}.
+\end{thebibliography}
+\end{document}

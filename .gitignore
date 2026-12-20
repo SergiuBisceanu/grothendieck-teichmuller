@@ -1,0 +1,8 @@
+.lake/
+.DS_Store
+*.aux
+*.out
+*.log
+*.synctex.gz
+*.fls
+*.fdb_latexmk

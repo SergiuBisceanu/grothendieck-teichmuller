@@ -1,0 +1,48 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+'GT.classification' depends on axioms: [Classical.choice, propext, Quot.sound]
+'GT.Multiplier.finite_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.Multiplier.prime_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.Signs.handle_trace' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Signs.fixed_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.Signs.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.Signs.class_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.fixed_cusp_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Incidence.Data.degree_eq_two' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Incidence.Level.record_bijective' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Incidence.Covers.fixed_trivial' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Incidence.Peripheral.exhaust' depends on axioms: [propext]
+'GT.labelledSection' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Braids.Exchange.twist' depends on axioms: [Classical.choice, propext]
+'GT.Braids.two_hexagons' depends on axioms: [Classical.choice, propext, Quot.sound]
+'GT.Braids.pentagon' depends on axioms: [Classical.choice, propext, Quot.sound]
+'GT.Braids.conjugate_of_sections' depends on axioms: [Classical.choice, propext, Quot.sound]
+'GT.Units.Sphere.odd_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.Units.hopfian' depends on axioms: [Quot.sound, propext, Classical.choice]
+'GT.Units.tower_bijective' depends on axioms: [Quot.sound, propext, Classical.choice]
+'GT.Presented.realize' depends on axioms: [Quot.sound, propext, Classical.choice]
+'GT.Charts.conjugacy' depends on axioms: [Classical.choice, propext, Quot.sound]
+'GT.Signs.evaluation_exact' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Signs.evaluation_equiv' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.RealPlaces.conjugators' depends on axioms: [propext]
+'GT.RealPlaces.normalized_bijective' depends on axioms: [propext]
+'GT.RealPlaces.normalized_homeomorph' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.RealPlaces.arithmetic_iff' depends on axioms: [propext]
+'GT.RealPlaces.fixed_coset_iff' depends on axioms: [propext, Quot.sound]
+'GT.RealPlaces.unique_fixed_coset' depends on axioms: [propext, Quot.sound]
+'GT.RealPlaces.point_surjective' depends on axioms: [propext, Quot.sound]
+'GT.RealPlaces.point_constant_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+GT.classification {P : Type} [Group P] (c : P) (hc : orderOf c = 2) (χ : P →* GT.Multiplier.Coeff)
+  (localData : ∀ (x : P) (p : Nat.Primes), orderOf x = ↑p → Nonempty (GT.Multiplier.PrimeData p (χ x)))
+  (geometry : ∀ (u : P), orderOf u = 2 → χ u = -1 → GT.Charts c u) (u : P) :
+  IsOfFinOrder u ∧ u ≠ 1 ↔ ∃ h, u = h * c * h⁻¹
+'GT.FiniteOrder.mem_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.FiniteOrder.closed_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.FiniteOrder.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.FiniteOrder.theoremA' depends on axioms: [Quot.sound, propext, Classical.choice]
+GT.FiniteOrder.theoremA {P : Type} [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [CompactSpace P] [T2Space P]
+  (c : P) (hc : orderOf c = 2) (χ : P →* GT.Multiplier.Coeff) (hχ : Continuous ⇑χ)
+  (localData : ∀ (x : P) (p : Nat.Primes), orderOf x = ↑p → Nonempty (GT.Multiplier.PrimeData p (χ x)))
+  (geometry : ∀ (u : P), orderOf u = 2 → χ u = -1 → GT.Charts c u)
+  (central : ∀ (x : P), x * c = c * x → x = 1 ∨ x = c) :
+  (∀ (H : Subgroup P), Finite ↥H → Nat.card ↥H ≤ 2) ∧
+    IsHomeomorph fun u => GT.RealPlaces.conjugate (GT.FiniteOrder.involution c hc) ↑u
