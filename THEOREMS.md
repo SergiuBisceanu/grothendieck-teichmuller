@@ -1,6 +1,8 @@
 # What Lean verifies
 
-The main statement is [GT.FiniteOrder.theoremA](GT/FiniteOrder.lean). It gives both conclusions of [Theorem A](papers/lochak-schneps/paper.pdf) under the inputs below, continuity of the multiplier, the compact Hausdorff group hypotheses and the [centralizer result of Lochak and Schneps](https://webusers.imj-prg.fr/~pierre.lochak/textes/inventiones.pdf#page=11). Lean constructs the residue-one subgroup modulo four and proves it is closed.
+[Torsion](#torsion-paper) · [Arithmeticity](#arithmeticity-paper) · [Replay](#replay)
+
+The main statement for the torsion paper is [GT.FiniteOrder.theoremA](GT/FiniteOrder.lean). It gives both conclusions of [Theorem A](papers/lochak-schneps/paper.pdf) under the inputs below, continuity of the multiplier, the compact Hausdorff group hypotheses and the [centralizer result of Lochak and Schneps](https://webusers.imj-prg.fr/~pierre.lochak/textes/inventiones.pdf#page=11). Lean constructs the residue-one subgroup modulo four and proves it is closed.
 
 The proof in [GT/Assembly.lean](GT/Assembly.lean) quantifies over a group P, an element c of order two and a multiplicative map χ to the product of the rings of p-adic integers. Given the two families of hypotheses below, it proves that the nonidentity elements of finite order in P are precisely the conjugates of c.
 
@@ -25,9 +27,24 @@ These are substantial hypotheses. The abstract group is not instantiated with pr
 | Theorem A, normalization | [FiniteOrder](GT/FiniteOrder.lean) · `mem_positive_iff`, `closed_positive`, `normalize`, `theoremA` | Same inputs, compact Hausdorff group structure, continuous multiplier and the centralizer theorem. |
 | Proposition 5.3 and Corollary 5.4 | [RealPlaces](GT/RealPlaces.lean) · `normalized_homeomorph`, `arithmetic_iff`, `fixed_coset_iff`, `unique_fixed_coset`, `point_surjective`, `point_constant_iff` | The centralizer theorem, ambient and arithmetic conjugacy and the choice of a compact subgroup selecting one of the two conjugators. Lean proves the topological and coset assertions from the relevant inputs. |
 
+## Arithmeticity paper
+
+[Recognizing arithmetic elements of the profinite Grothendieck–Teichmüller group](papers/arithmeticity/paper.pdf) · [Source](papers/arithmeticity/paper.tex)
+
+The four theorems assume the local equality (L) from Mochizuki and Tsujimura, Theorem 4.29. The 35 new declarations check parts of the proofs. The action of profinite GT, semistable comparison, graphicity, the local equality and the geometric constructions remain on paper. There is no Lean proof of Theorems A–D in full or of global arithmeticity.
+
+| Part | Checked in Lean | Inputs still supplied on paper |
+| --- | --- | --- |
+| Theorem A, §2 | [Place](GT/Place.lean) · `square_mul`, `triple`, `dichotomy`, `recovered`, `proper`, `stable` | Marked spheres and Frobenius give additive subgroups with the reciprocal relation (4), closure under halving, properness, and invariance. Lean constructs the valuation subring from those data. Its restriction to the rationals and the return to (L) are on paper. |
+| Theorem B, §3 | [LocalDegree](GT/LocalDegree.lean) · `Leading.cube`, `return_iff`, `unmarked_degree` | A primitive vector and a near-identity operator with a nonzero transverse term, a normal 3-subgroup on the finite orbit, and a bound on the number of markings. Lean proves the exact projective period and the divisibility remaining after forgetting markings. The link to the fields of moduli uses decomposition and inertia groups. |
+| Theorem C, §6 | [MatrixCount](GT/MatrixCount.lean) · `fiber_card`, `block_bound`, `product_bound`, `tests_bound`, `conditioned_bound`, `short_word_bound`, `exists_avoiding` | The representation argument supplies the coordinates and the necessary column conditions of `Test.of_blocks`. Lean proves the finite counts, allows these coordinates to vary by test and bounds the cost of conditioning. The asymptotic choices and rank comparison are on paper. |
+| Theorem D, §7 | [Binary](GT/Binary.lean) · `walsh_bound`, `affine_bound`, `slice_size`, `corrected_average` | Lemma 5.1 and the linear splitting give the parity equations. Lean proves the bound in (11) on the conditional slice with overlapping vertex corrections. Averaging, removing the zero character and Fourier inversion on the pair of residues are on paper. |
+
+The simultaneous choice in §8 uses compactness and the uniformity of the proof of Theorem C. No construction of a nonarithmetic element or effective enumeration of the detecting covers is claimed.
+
 ## Replay
 
-[Audit.lean](Audit.lean) imports the project and checks 36 declarations. It fails on any axiom other than `propext`, `Classical.choice` and `Quot.sound`. The [log](audit.txt) includes the hypotheses of both main Lean statements. The files introduce no new axioms or proof placeholders. The Lean proofs were produced with LLM assistance.
+[Audit.lean](Audit.lean) imports the project and checks 71 declarations. It fails on any axiom other than `propext`, `Classical.choice` and `Quot.sound`. The [log](audit.txt) includes the hypotheses of selected Lean statements from both papers. The files introduce no new axioms or proof placeholders. The Lean proofs were produced with LLM assistance.
 
 Run these commands from the repository root with the pinned Lean toolchain.
 
@@ -37,4 +54,4 @@ make audit
 make papers
 ```
 
-The first command downloads the mathlib cache. The second builds the modules with warnings as errors and checks the axioms. The third uses Tectonic to build the paper. For a separate clean compilation with the dependencies already on `LEAN_PATH`, run `./check.sh --cached`.
+The first command downloads the mathlib cache. The second builds the modules with warnings as errors and checks the axioms. The third uses Tectonic to build the papers. For a separate clean compilation with the dependencies already on `LEAN_PATH`, run `./check.sh --cached`.

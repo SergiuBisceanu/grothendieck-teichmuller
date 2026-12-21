@@ -11,7 +11,7 @@ elif [ "$#" = 1 ] && [ "$1" = --cached ]; then
   mkdir -p "$out/GT"
   export LEAN_PATH="$out:$LEAN_PATH"
   lean --version
-  for f in GT/Multiplier GT/Units GT/Signs GT/Incidence GT/Braids GT/Assembly GT/Evaluation GT/RealPlaces GT/FiniteOrder GT; do
+  for f in GT/Multiplier GT/Units GT/Signs GT/Incidence GT/Braids GT/Assembly GT/Evaluation GT/RealPlaces GT/FiniteOrder GT/Place GT/LocalDegree GT/MatrixCount GT/Binary GT; do
     echo "Checking $f"
     lean -DwarningAsError=true -o "$out/$f.olean" "$f.lean"
   done

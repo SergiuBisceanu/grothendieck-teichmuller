@@ -46,3 +46,57 @@ GT.FiniteOrder.theoremA {P : Type} [Group P] [TopologicalSpace P] [IsTopological
   (central : ∀ (x : P), x * c = c * x → x = 1 ∨ x = c) :
   (∀ (H : Subgroup P), Finite ↥H → Nat.card ↥H ≤ 2) ∧
     IsHomeomorph fun u => GT.RealPlaces.conjugate (GT.FiniteOrder.involution c hc) ↑u
+'GT.Place.Opposite.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.Place.square_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.Place.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.Place.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.Place.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.Place.proper' depends on axioms: [propext]
+'GT.Place.stable' depends on axioms: [propext, Quot.sound]
+'GT.LocalDegree.Near.pow' depends on axioms: [Classical.choice, propext, Quot.sound]
+'GT.LocalDegree.Leading.cube' depends on axioms: [Classical.choice, propext, Quot.sound]
+'GT.LocalDegree.Leading.returns' depends on axioms: [Classical.choice, propext, Quot.sound]
+'GT.LocalDegree.Leading.three_dvd' depends on axioms: [Classical.choice, propext, Quot.sound]
+'GT.LocalDegree.return_iff' depends on axioms: [Classical.choice, propext, Quot.sound]
+'GT.LocalDegree.unmarked_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.MatrixCount.union_bound' depends on axioms: [Quot.sound, propext, Classical.choice]
+'GT.MatrixCount.fiber_card' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.MatrixCount.hit_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.MatrixCount.block_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.MatrixCount.product_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.MatrixCount.Test.bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.MatrixCount.tests_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.MatrixCount.conditioned_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.MatrixCount.exists_avoiding' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.MatrixCount.short_word_bound' depends on axioms: [Quot.sound, propext, Classical.choice]
+'GT.Binary.norm_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.Binary.one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.Binary.phase_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Binary.walsh_mul' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Binary.walsh_sign' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Binary.Bounded.on_slice' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Binary.Bounded.vertex_mul' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Binary.Bounded.vertices' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Binary.affine_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Binary.walsh_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Binary.slice_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GT.Binary.corrected_average' depends on axioms: [propext, Quot.sound, Classical.choice]
+GT.Place.dichotomy.{u_1} {K : Type u_1} [Field K] {U B : AddSubgroup K} [CharZero K] (h : GT.Place.Opposite U B)
+  (half : ∀ x ∈ U, x / 2 ∈ U) (x : K) : x ∈ GT.Place.multipliers U ∨ x⁻¹ ∈ GT.Place.multipliers U
+GT.LocalDegree.unmarked_degree.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {M : Type u_2} [CommRing R] [AddCommGroup M]
+  [_root_.Module R M] {f : Module.End R M} {x : M} {φ : M →ₗ[R] R} {t : ℕ} [IsDomain R] [CharZero R] {G : Type u_3}
+  {X : Type u_4} {B : Type u_5} [Group G] [MulAction G X] [MulAction.IsPretransitive G X] [Finite X] [Finite B]
+  {N : Subgroup G} [N.Normal] (hN : IsPGroup 3 ↥N) (hf : GT.LocalDegree.Near f) (h : GT.LocalDegree.Leading f x φ t)
+  (n b : ℕ) (p : B → X) (y : X) (u : ℕ → B) (hsize : ∀ (a : X), Nat.card { z // p z = a } ≤ 3 ^ b)
+  (hmem : ∀ (i : ℕ), p (u i) ∈ MulAction.orbit (↥N) y)
+  (hret : ∀ (i j : ℕ), u i = u j → GT.LocalDegree.Returns f x (t + n) (j - i)) : 3 ^ (n - b) ∣ Nat.card X
+GT.MatrixCount.conditioned_bound.{u_1, u_2} {Ω : Type u_1} {T : Type u_2} [Finite Ω] [Finite T] {n w : ℕ}
+  (p : Ω → T → Prop) (h : ∀ (t : T), GT.MatrixCount.Test (fun ω => p ω t) n) (good : Ω → Prop)
+  (size : Nat.card Ω ≤ Nat.card { ω // good ω } * 2 ^ w) (hw : w ≤ n) :
+  Nat.card { ω // ∃ t, p (↑ω) t } * 2 ^ (n - w) ≤ Nat.card T * Nat.card { ω // good ω }
+GT.Binary.corrected_average.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {ω : ℂ} (hω : ω ^ 2 + ω + 1 = 0)
+  (L : List ((ι → Bool) × Bool)) (h : (GT.Binary.slice L).Nonempty) (V : List (List ((ι → Bool) × Bool) × ℂ))
+  (hV : ∀ v ∈ V, ‖v.2‖ ≤ 1) :
+  ‖(∑ x ∈ GT.Binary.slice L, (List.map (fun v => GT.Binary.vertex v.1 v.2 x) V).prod * GT.Binary.phase ω x) /
+        ↑(GT.Binary.slice L).card‖ ≤
+    2 ^ L.length * 3 ^ V.length * (√3 / 2) ^ Fintype.card ι

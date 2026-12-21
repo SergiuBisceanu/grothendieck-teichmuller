@@ -58,3 +58,47 @@ audit_theorem GT.FiniteOrder.normalize
 audit_theorem GT.FiniteOrder.theoremA
 
 #check GT.FiniteOrder.theoremA
+
+audit_theorem GT.Place.Opposite.symm
+audit_theorem GT.Place.square_mul
+audit_theorem GT.Place.triple
+audit_theorem GT.Place.dichotomy
+audit_theorem GT.Place.recovered
+audit_theorem GT.Place.proper
+audit_theorem GT.Place.stable
+
+audit_theorem GT.LocalDegree.Near.pow
+audit_theorem GT.LocalDegree.Leading.cube
+audit_theorem GT.LocalDegree.Leading.returns
+audit_theorem GT.LocalDegree.Leading.three_dvd
+audit_theorem GT.LocalDegree.return_iff
+audit_theorem GT.LocalDegree.unmarked_degree
+
+audit_theorem GT.MatrixCount.union_bound
+audit_theorem GT.MatrixCount.fiber_card
+audit_theorem GT.MatrixCount.hit_bound
+audit_theorem GT.MatrixCount.block_bound
+audit_theorem GT.MatrixCount.product_bound
+audit_theorem GT.MatrixCount.Test.bound
+audit_theorem GT.MatrixCount.tests_bound
+audit_theorem GT.MatrixCount.conditioned_bound
+audit_theorem GT.MatrixCount.exists_avoiding
+audit_theorem GT.MatrixCount.short_word_bound
+
+audit_theorem GT.Binary.norm_root
+audit_theorem GT.Binary.one_bit
+audit_theorem GT.Binary.phase_bound
+audit_theorem GT.Binary.walsh_mul
+audit_theorem GT.Binary.walsh_sign
+audit_theorem GT.Binary.Bounded.on_slice
+audit_theorem GT.Binary.Bounded.vertex_mul
+audit_theorem GT.Binary.Bounded.vertices
+audit_theorem GT.Binary.affine_bound
+audit_theorem GT.Binary.walsh_bound
+audit_theorem GT.Binary.slice_size
+audit_theorem GT.Binary.corrected_average
+
+#check GT.Place.dichotomy
+#check GT.LocalDegree.unmarked_degree
+#check GT.MatrixCount.conditioned_bound
+#check GT.Binary.corrected_average
