@@ -52,7 +52,7 @@ Grothendieck--Teichm\"uller group}
 \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
 \begin{abstract}
-Assume the local arithmeticity theorem of Mochizuki and Tsujimura. A lift of Frobenius at an odd prime has just one finite orbit on the space of arithmetic cosets. At the prime $11$ we give two further tests. One uses the local degrees of fields of moduli in a cyclic tower. The other uses the toric ranks of unramified double covers. In the latter test a single double cover at each level suffices, even if the place of reduction is chosen afterwards.
+Assume the local arithmeticity theorem of Mochizuki and Tsujimura. A lift of Frobenius at an odd prime has just one finite orbit on the space of arithmetic cosets. At $11$ we give two ways to detect a nonarithmetic element. One uses local degrees of fields of moduli in a cyclic tower. The other uses a sequence of unramified double covers chosen independently of the element. For each cover we need only the largest toric rank above $11$.
 \end{abstract}
 \maketitle
 
@@ -61,7 +61,7 @@ Put $k=\cl\Q$, $X=\PP^1_k-\{0,1,\infty\}$ and
 \[
              G=\Gal(k/\Q)\ \subseteq\ P=\GT .
 \]
-If an element of $P$ lay outside $G$, how would we know? One could try to exhibit a dessin which it carries outside its Galois orbit. We ask how little of the dessin one would need to look at.
+If $v\in P$ carries a dessin outside its Galois orbit, then certainly $v\notin G$. Can one always detect a nonarithmetic element this way? Under the local hypothesis below, one can fix the dessins in advance and compare a single integer before and after applying $v$.
 
 Fix a place $w$ of $k$ over an odd prime $p$. Write $\Da_w\supseteq\Ia_w$ for its decomposition and inertia groups. Choose $\varphi\in\Da_w$ inducing $x\mapsto x^p$ on the residue field. We use throughout the following \emph{local hypothesis} at the prime in question, as stated in \cite[Theorem 4.29]{MT}.
 \begin{equation}
@@ -79,20 +79,20 @@ Let $\alpha\in\zh$ have nonzero component at some prime $\ell\ne p$. For $v\in P
 Thus $\{G\}$ is the only finite orbit of $\varphi$ on $P/G$. More precisely, if $v\notin G$, the lengths of the orbits of $vGN$ in $P/GN$, as $N$ runs through the open normal subgroups of $P$, have unbounded $\ell$-part for \emph{every} $\ell\ne p$.
 \end{maina}
 
-At first sight one might try to apply (L) to the conjugate. There is a place missing from this argument. All we know of $v^{-1}\varphi^\alpha v$ is that it acts on algebraic numbers. We find a place it fixes by testing which quadruples of points remain distinct on reduction. The quadruples may be marked on different spheres. We shall keep only two answers, each a yes or a no, for each algebraic number.
+The element $\varphi^\alpha$ fixes $w$. If its conjugate belongs to $G$, which place does the conjugate fix? Until we find one, we cannot use (L). We shall test whether four marked points remain distinct on reduction. As we enlarge the set of markings, we change the sphere on which we make the test. Only two answers per algebraic number need to be retained.
 
 \section*{Two invariants of an unmarked dessin}
-For the next three statements take $p=11$. A dessin is a connected finite \'etale cover of $X$, up to isomorphism over $X$. Write $\cl Z$ for its smooth compactification and $K_Z$ for its field of moduli. Neither a sheet nor a generator of a covering group enters the definition of $K_Z$.
+For Theorems B--D take $p=11$. A dessin is a connected finite \'etale cover of $X$, up to isomorphism over $X$. Write $\cl Z$ for its smooth compactification and $K_Z$ for its field of moduli. Neither a sheet nor a generator of a covering group enters the definition of $K_Z$.
 For $\mathfrak p\mid 11$ in $K_Z$, write $e_{\mathfrak p}$ for the ramification index. Put
 \[
   \mu(Z)=\min_{\mathfrak p\mid11}v_3([K_{Z,\mathfrak p}:\Q_{11}]),
   \qquad
   \rho(Z)=\min_{\mathfrak p\mid11}v_3(e_{\mathfrak p}).
 \]
-Each minimum is taken over all places above $11$, independently of the other.
+Both numbers are constant on the Galois orbit of $Z$.
 
 \begin{mainb}[Fields of moduli]
-If $v\in P-G$, there are a characteristic dessin $C$ and a tower $Z_n\to C$ induced by one primitive $\Z_3$-character of $\pi_1(\cl C)$, of relative degrees $3^n$, such that
+If $v\notin G$, there exist a characteristic dessin $C$ and a primitive $\Z_3$-character of $\pi_1(\cl C)$ whose successive reductions define cyclic covers $Z_n\to C$ of degree $3^n$ satisfying
 \[
         \mu(Z_n)=O(1),\qquad \mu(vZ_n)\ge n-O(1).
 \]
@@ -107,11 +107,9 @@ Write $Y_\chi\to Y$ for the double cover attached to $0\ne\chi\in H^1(\cl Y,\F_2
 
 \principalresult
 \begin{mainc}[One double cover]
-If $v\in P-G$, there exist $P$-stable regular dessins $Y_j$ of degrees $D_j\to\infty$ and a constant $c>0$ with the following property. Choose $\chi$ uniformly among the nonzero characters maximizing $b_w(Y_{j,\chi})$. Except with probability $O(e^{-cD_j})$,
+If $v\notin G$, there exist $P$-stable regular dessins $Y_j$ of degrees $D_j\to\infty$ and a constant $c>0$ with the following property. Every nonzero character maximizing $b_w(Y_{j,\chi})$ also maximizes $\beta(Y_{j,\chi})$. Choose $\chi$ uniformly among these $b_w$-maximizers. Except with probability $O(e^{-cD_j})$,
 \[
-   \beta(Y_{j,\chi})=\max_{\eta\ne0}\beta(Y_{j,\eta}),
-   \qquad
-   \beta(Y_{j,\chi})-\beta(vY_{j,\chi})\ge cD_j .
+            \beta(Y_{j,\chi})-\beta(vY_{j,\chi})\ge cD_j .
 \]
 \end{mainc}
 
@@ -120,14 +118,14 @@ On the same tower, choose $\chi$ uniformly among \emph{all} nonzero characters. 
 \[
  \Pr\bigl(b_w(Y_{j,\chi})\equiv i,\quad
           b_w(\sigma^{-1}vY_{j,\chi})\equiv i'\pmod 3\bigr)
-          =\tfrac19+O(e^{-c'D_j}).
+          =\frac{1}{9}+O(e^{-c'D_j}).
 \]
 \end{maind}
 
 The order of the choices matters. In Theorem D one chooses $\sigma$ before drawing $\chi$. In Theorem C one may inspect the entire double cover before choosing the place at which to reduce its transport. For $v\in G$ the two values of $\beta$ always agree, and the choice $\sigma=v$ gives equality of the two residues in Theorem D.
 
 \section{The two ends of the graph filtration}\label{filtration}
-We use the usual tangential base point on $X$. An element of $P$ acts on $\Pi$ and takes a peripheral generator to a conjugate of its power by the multiplier. It thus transports finite covers, arrows between them and the cycles above each labelled cusp. After filling in the cusps it acts on compact homology. We use the left action on characters, i.e., transport by the inverse on arguments. Choices of sheets on a regular cover differ by its deck group.
+We use the usual tangential base point on $X$. An element of $P$ acts on $\Pi$ and takes a peripheral generator to a conjugate of its power by the multiplier. It thus transports finite covers and the arrows between them. To follow a particular cusp upstairs, use the conjugacy class of its peripheral subgroup in the sheet stabilizer. Distinct cusps give distinct lines in the abelianization, since there are at least three cusps and the only boundary relation is their sum. After filling in the cusps it acts on compact homology. We use the left action on characters, i.e., transport by the inverse on arguments. Choices of sheets on a regular cover differ by its deck group.
 
 Call a dessin characteristic if its subgroup of $\Pi$ is characteristic. For such a $C$ and $\ell\ne p$ write
 \[
@@ -176,9 +174,9 @@ We prove Theorem A. Put $\gamma=v^{-1}\varphi^\alpha v$ and suppose $\gamma\in G
 Indeed, raise $z$ to an integral power in a subgroup on which the $\ell$-adic logarithm is injective. On this subgroup the power acts on logarithms by multiplication by $\alpha_\ell$.
 
 \intro{A comparison of two presentations}
-For a dessin and its transport by $v$, the actions of $\gamma^m$ and $\varphi^{m\alpha}$ on their compact $\ell$-adic homologies are intertwined for a sufficiently divisible positive integer $m$. To see this, take corresponding sheet stabilizers, pass to powers fixing them and use $v\gamma=\varphi^\alpha v$ on the based fundamental group. Filling and abelianizing gives the assertion. The tangential section gives the descents on these stabilizers. Comparisons with any chosen models and geometric isomorphisms are defined over finite extensions, so a further power suffices for any finite list of such comparisons.
+For a dessin and its transport by $v$, the actions of $\gamma^m$ and $\varphi^{m\alpha}$ on their compact $\ell$-adic homologies are intertwined for a sufficiently divisible positive integer $m$. To see this, take corresponding sheet stabilizers, pass to powers fixing them and use $v\gamma=\varphi^\alpha v$ on the based fundamental group. Filling and abelianizing gives the assertion. The tangential section gives the descents on these stabilizers. The chosen models and comparison isomorphisms are defined over finite extensions. Choose $m$ divisible enough that $\gamma^m$ fixes the source data and $\varphi^m$ itself fixes the target data, including the components and branches of the split reduction. The same choice works for any prescribed finite list after increasing $m$.
 
-In particular, suppose the \emph{same} elliptic curve over $k$ occurs as the compact source of two dessins. On the compact sources of their two transports the spectra of $\varphi^{m\alpha}$ agree for sufficiently divisible $m$. Either both transported curves have potentially good reduction or both have potentially multiplicative reduction. Indeed after enlarging $m$, the latter case supplies the eigenvalue $1$ by Tate uniformization \cite[Appendix C]{Si}. In the former case the eigenvalues are $z^\alpha$ with $z$ a Weil number of absolute value $p^{m/2}$, so (2) excludes $1$.
+In particular, suppose the \emph{same} elliptic curve over $k$ occurs as the compact source of two dessins. On the compact sources of their two transports the spectra of $\varphi^{m\alpha}$ agree for sufficiently divisible $m$. Either both transported curves have potentially good reduction or both have potentially multiplicative reduction. Indeed after enlarging $m$, the latter case supplies the eigenvalue $1$ by Tate uniformization \cite[Appendix C]{Si}. In the former case the eigenvalues are $z^\alpha$ with $z$ a Weil number of absolute value $p^{\frac{m}{2}}$, so (2) excludes $1$.
 
 \intro{A rigid presentation}
 The parameter of an ordered quadruple is the image of its fourth entry when the first three are sent to $\infty,0,1$. For any integer $q\ge2$ consider
@@ -186,7 +184,7 @@ The parameter of an ordered quadruple is the image of its fourth entry when the 
            \delta_q(x)=\frac{q^q}{(q-1)^{q-1}}x^{q-1}(1-x).
 \]
 Its pole, its two zeros and its unique ramified point over $1$ are
-$\infty,0,1,(q-1)/q$. Normalizing the pole and the zeros leaves only the constant, which the critical value determines. Thus the dessin is fixed by $P$. The double cover branched at these four points is unique. Its composite with $\delta_q$ is again fixed, since transport preserves the arrow and its local degrees. When $q=2$ the two zeros may be exchanged, which does not change the branch divisor. The substitution $x\mapsto1/(1-x)$ identifies the double cover geometrically with
+$\infty,0,1,\frac{q-1}{q}$. Normalizing the pole and the zeros leaves only the constant, which the critical value determines. Thus the dessin is fixed by $P$. The double cover branched at these four points is unique. Its composite with $\delta_q$ is again fixed, since transport preserves the arrow and its local degrees. When $q=2$ the two zeros may be exchanged, which does not change the branch divisor. The substitution $x\mapsto\frac{1}{1-x}$ identifies the double cover geometrically with
 \[
                 E_q:\quad y^2=x(x-1)(x-q).
 \]
@@ -210,16 +208,16 @@ we obtain, with the absolute value at $w$,
  q=p&\quad\Longrightarrow\quad |t|\ne1\ \text{or}\ |1-t|\ne1 .
  \end{aligned}                                                    \tag{3}
 \end{equation}
-The first line holds for parameter $1/q$ as well, by interchanging the last two entries.
+Indeed, since $p$ is odd, $j(E_t)$ has a pole if $|t|<1$, $|t|>1$ or $|1-t|<1$, and is integral otherwise. The first line holds for parameter $\frac{1}{q}$ as well, by interchanging the last two entries.
 
 \intro{Two answers per point}
 Apply the second line of (3) to $(\infty,0,1,p)$. Some projectivity $h$ permuting the triple sends $s_S(p)$ outside the closed unit ball. Replace $s_S$ by $h s_S h^{-1}$, preserving (3) and equivariance. Along an increasing exhaustion we may pass to a subsequence with the same $h$. Thus one and the same algebraic number $h(p)$ lies outside the inverse image of the ball at every stage.
 
-For each $x\in k$ retain, as soon as the entries are defined, just the two answers
+Put $0$ in both $U_S$ and $B_S$. For $x\in S\cap k^\times$ record
 \[
   x\in U_S\ \Longleftrightarrow\ |s_S(x)|\le1,\qquad
   x\in B_S\ \Longleftrightarrow\
-             x=0\ \ \text{or}\ \ |s_S(1/x)|>1 .
+             \left|s_S\!\left(\frac{1}{x}\right)\right|>1 .
 \]
 Countability gives a diagonal subsequence on which each answer is eventually constant. Denote the resulting sets by $U,B$. They are $\gamma$-stable, $1\in U$, $h(p)\notin U$, and
 \begin{equation}
@@ -229,9 +227,9 @@ Countability gives a diagonal subsequence on which each answer is eventually con
 We have made no choice of a limiting map on algebraic points.
 
 For distinct $a,b\in U$ use the quadruple $(\infty,a,b,2b-a)$. Its parameter is $2$, so (3) gives
-$|s_S(2b-a)-s_S(a)|=|s_S(b)-s_S(a)|$ at every sufficiently large stage. Hence $2b-a\in U$. Parameter $1/2$ gives $(a+b)/2\in U$. Since $0\in U$, these operations give negation, doubling and addition. Conjugating the maps by inversion and using the open unit ball gives the same conclusions for $B$. Each test involves only finitely many points.
+$|s_S(2b-a)-s_S(a)|=|s_S(b)-s_S(a)|$ at every sufficiently large stage. Hence $2b-a\in U$. Parameter $\frac{1}{2}$ gives $\frac{a+b}{2}\in U$. Since $0\in U$, these operations give negation, doubling and addition. Conjugating the maps by inversion and using the open unit ball gives the same conclusions for $B$. Each test involves only finitely many points.
 
-In fact $U$ is a $\Z_{(p)}$-module. To divide by a prime $r\ne p$, apply (3) with parameter $1/r$ and first entries $\infty,0,b$ if $r\not\equiv1\bmod p$. Otherwise divide by $2r$ and double.
+In fact $U$ is a $\Z_{(p)}$-module. To divide by a prime $r\ne p$, apply (3) with parameter $\frac{1}{r}$ and first entries $\infty,0,b$ if $r\not\equiv1\bmod p$. Otherwise divide by $2r$ and double.
 
 \intro{The ring}
 Take $0\ne a\in U$ and $0\ne b\in B$. Then $b^{-1}-a\notin U$, so its inverse belongs to $B$. But $a^{-1}\notin B$. Adding and taking the reciprocal gives
@@ -252,12 +250,16 @@ This proves that $\oct$ is a valuation ring. It is $\gamma$-stable. A nontrivial
 \intro{Returning to the given place}
 Choose $\sigma\in G$ taking $w$ to this place. Then $\sigma^{-1}\gamma\sigma\in\Da_w$ has residue exponent $\alpha$. Indeed the multiplier restricts to the cyclotomic character on $G$ and is invariant under conjugacy in $P$. On the roots of unity of order $p^j-1$ the power $p$ has order $j$, for every $j\ge1$.
 
-On each characteristic cover take a common positive power $m$ giving split reduction, divisible by the necessary residue degrees. For either local action the generalized eigenspace on $H_C\otimes\cl{\Q}_\ell$ of eigenvalue $(p^m)^\alpha$ is precisely $\cT_C\otimes\cl{\Q}_\ell$. In (1) the last term has eigenvalue $1$, and the middle eigenvalues are $z^\alpha$ with $|z|_{\mathbf C}=p^{m/2}$. Apply (2) to $p^m$ and $z/p^m$. It follows that $v\sigma$ preserves every $\cT_C$. The proof of Lemma~\ref{common} gives $v\sigma\in\Da_w$, as desired.
+The two local actions to be compared now satisfy
+\[
+          (v\sigma)(\sigma^{-1}\gamma\sigma)=\varphi^\alpha(v\sigma).
+\]
+On each characteristic cover choose $m$ as above for these actions, divisible also by the necessary residue degrees. For either local action the generalized eigenspace on $H_C\otimes\cl{\Q}_\ell$ of eigenvalue $(p^m)^\alpha$ is precisely $\cT_C\otimes\cl{\Q}_\ell$. In (1) the last term has eigenvalue $1$, and the middle eigenvalues are $z^\alpha$ with $|z|_{\mathbf C}=p^{\frac{m}{2}}$. Apply (2) to $p^m$ and $\frac{z}{p^m}$. The intertwining identity therefore gives $v\sigma(\cT_C)=\cT_C$ for every $C$. The proof of Lemma~\ref{common} gives $v\sigma\in\Da_w$, as desired.
 
 Finally, if $n_N$ denotes the period of $vGN$, the stabilizer of $vG$ under $\zh$ is $\bigcap_N n_N\zh$. If $v_\ell(n_N)\le b$ throughout, this intersection contains the exponent with component $\ell^b$ at $\ell$ and zero elsewhere. Theorem A follows. \hfill$\square$
 
 \section{A cyclic tower and its field of moduli}\label{fields}
-From now on $p=11$ and $\ell=3$. The proof of Theorem B starts with a small difficulty. An unmarked cyclic cover remembers the kernel of a character. It forgets which generator of the character line was used. To recognize the weight of the line we arrange for it to have a nonzero image on an elliptic curve.
+From now on $p=11$ and $\ell=3$. A cyclic cover remembers the kernel of a character, hence its line. It forgets the generator. A power of Frobenius could therefore preserve the cover while multiplying the character by a scalar. To determine that scalar we project onto an elliptic curve.
 
 Choose $C$ as in Lemma~\ref{common}, dominating the rigid dessin with source $E_{11}$ of \S\ref{frobenius}. Write $D=\Deck(C/X)$ and use the following subspaces of $V=H^1(\cl C,\Q_3)$ at $w$,
 \[
@@ -266,20 +268,20 @@ Choose $C$ as in Lemma~\ref{common}, dominating the rigid dessin with source $E_
 Thus $\cL$ is the weight-zero part. Over a finite Galois extension $F/\Q_{11}$ giving split semistable reduction and defining the deck transformations, $\cL$ is fixed pointwise by $\Gal(\cl\Q_{11}/F)$ and $\cW$ is the space of inertia invariants. This follows by dualizing (1) and using semistable monodromy. Enlarge $F$ to kill the action modulo three. Write $J$ for its absolute Galois group inside $\Da_w$ and $J^0=J\cap\Ia_w$.
 
 \intro{One generator}
-Both spaces are cyclic $\Q_3[D]$-modules. In fact the two-loop cell complex of $X$ gives
+Both spaces are cyclic $\Q_3[D]$-modules. Indeed, lifting the two loops of the tripod to $C$ gives one free orbit of vertices and two of edges. Hence
 \[
            H^1(C,\Q_3)\simeq\Q_3\oplus\Q_3[D].
 \]
-The compact submodule has no invariants, since the compact quotient is a sphere. It therefore embeds in the regular module. Every submodule of the latter is the image of a module projection, hence is generated by the image of $1$.
+The compact submodule has no invariants, since the compact quotient is a sphere. It therefore embeds in the regular module. By semisimplicity, each submodule of the regular module is the image of a module projection. The image of $1$ generates it.
 
-Choose primitive integral characters $\xi,\eta$ generating $\cL,\cW$ rationally, respectively. Neither space is zero, by displacement. For every $a=\sigma^{-1}v$, $\sigma\in G$, we have
+Displacement implies that neither space is zero. Choose primitive integral characters $\xi,\eta$ generating $\cL,\cW$ over $\Q_3[D]$, respectively. For $\theta=\xi$ or $\eta$ let $Z_n(\theta)$ be the composite with $C\to X$ of the cover cut out by $\ker(\theta\bmod 3^n)$, restricted over $C$. For every $a=\sigma^{-1}v$, $\sigma\in G$, we have
 \begin{equation}
                       a\xi\notin\cL,\qquad a\eta\notin\cW .          \tag{5}
 \end{equation}
 Indeed $a$ normalizes the deck action. Inclusion of a transported generator would give inclusion, hence equality, of the spaces. Either equality would give $a\cT_C=\cT_C$ by duality.
 
 \intro{Detecting the weight of a line}
-Let $H\subseteq D$ cut out the elliptic quotient just chosen, and let $e_H$ denote averaging over $H$. Its image on $V$ identifies with $H^1(E_{11},\Q_3)$. Here $E_{11}$ is the Legendre curve of \S\ref{frobenius}. Since $11$ divides the denominator of its $j$-invariant, it has potentially multiplicative reduction. Over a sufficiently large $F$ the inertia invariants of this image form a single line on which Frobenius acts trivially. In particular $e_H\cL\ne0$, by (1).
+Let $H\subseteq D$ cut out the elliptic quotient just chosen, and let $e_H$ denote averaging over $H$. Its image on $V$ identifies with $H^1(E_{11},\Q_3)$. The Legendre curve $E_{11}$ has potentially multiplicative reduction, since $11$ divides the denominator of its $j$-invariant. Over a sufficiently large $F$ the inertia invariants of this image form a single line on which Frobenius acts trivially. In particular $e_H\cL\ne0$, by (1).
 
 As $\xi$ generates $\cL$, some conjugate of $e_H$ is nonzero on $\xi$. The conjugacy class of $H$ is preserved by $P$ by rigidity. Thus for \emph{each} $a$ some conjugate of $e_H$ is nonzero on $a\xi$. All these projections commute with $J$.
 
@@ -288,7 +290,7 @@ Suppose the line of $a\xi$ had open stabilizer in $J$. On that line an open subg
 For $a\eta$ the argument is shorter. Even the line stabilizer in $J^0$ cannot be open, by unipotence and (5).
 
 \entry{Example}{The modular quotient}
-One can use $X_0(11)\to X(1)$ instead. Its three permutations have types $2^6$, $3^4$ and $(1,11)$ in $\mathrm{PSL}_2(\F_{11})$ on the projective line. They determine the triple up to $\mathrm{PGL}_2$-conjugacy \cite[\S2]{Elkies}. The curve has $j=-122023936/11^5$ \cite{LMFDB}. This gives the same one-dimensional inertia invariant. Only the inertia line is used in the argument.
+One can use $X_0(11)\to X(1)$ instead. Its three permutations have types $2^6$, $3^4$ and $(1,11)$ in $\mathrm{PSL}_2(\F_{11})$ on the projective line. They determine the triple up to $\mathrm{PGL}_2$-conjugacy \cite[\S2]{Elkies}. The curve has $j=-\frac{122023936}{11^5}$ \cite{LMFDB}. So here too the inertia invariants form a single line after split multiplicative reduction.
 
 \begin{lemma}[The period of a line]\label{period}
 Let $x$ be primitive in a finite free $\Z_3$-module, $f\equiv1\bmod3$ an automorphism and $t=v_3(x\wedge fx)<\infty$, where valuation means divisibility in the exterior square. The line of $x$ modulo $3^{t+s}$ has period exactly $3^s$ under $f$, for every $s\ge0$.
@@ -304,14 +306,14 @@ Writing $f=1+3A$ shows that the parenthesis is $3y$ modulo $9$. Cubing increases
 \intro{Forgetting the marking}
 For $x=a\xi$ choose $f\in J$ moving its line. For $x=a\eta$ choose $f\in J^0$ instead. For each fixed $f$ the condition $v_3(x\wedge fx)\le t$ is open. Compactness of the two sets of transported vectors gives a uniform upper bound $t_0$ with $f$ allowed to vary. Lemma~\ref{period} gives at least $3^{n-t_0}$ lines in the respective orbit modulo $3^n$ for $n\ge t_0$.
 
-Two primitive characters define the same kernel exactly when they differ by a unit. Two kernels give the same unmarked composite dessin exactly when conjugate in $\Pi$. Since the subgroup defining $C$ is normal and each kernel is normal in that subgroup, at most $|D|$ lines are identified. The image of $J$ on the lattice is pro-$3$, and likewise for $J^0$. Thus the resulting orbit on dessins has $3$-power size at least $3^{n-t_0}/|D|$. It divides the size of the full $\Da_w$-orbit, respectively $\Ia_w$-orbit, since $J$ and $J^0$ are normal in these groups. This divisibility is essential.
+Two primitive characters define the same kernel exactly when they differ by a unit. Two kernels give the same unmarked composite dessin exactly when conjugate in $\Pi$. Since the subgroup defining $C$ is normal and each kernel is normal in that subgroup, at most $|D|$ lines are identified. Since $J$ acts trivially modulo three, its image on the lattice is pro-$3$, and likewise for $J^0$. The resulting orbit on dessins thus has $3$-power size at least $\frac{3^{n-t_0}}{|D|}$. Normality of $J$ in $\Da_w$ and of $J^0$ in $\Ia_w$ makes the smaller orbits in each full orbit equicardinal. Hence the full orbit size is divisible by the smaller one. Its $3$-adic valuation is at least $n-t_0-\lfloor\log_3|D|\rfloor$.
 
-The $G$-set of conjugates of a dessin is the set of embeddings of its field of moduli into $k$. Decomposition orbits have lengths the local degrees and inertia orbits have lengths the ramification indices. Varying $\sigma$ runs through all these embeddings on the transported side. On the original side $J$ fixes $\xi$ and $J^0$ fixes $\eta$ at every level. Taking their successive kernels proves both assertions of Theorem B. \hfill$\square$
+The $G$-set of conjugates of a dessin is the set of embeddings of its field of moduli into $k$. Decomposition orbits have lengths the local degrees and inertia orbits have lengths the ramification indices. Varying $\sigma$ runs through all these embeddings on the transported side. At the original place, $J$ fixes $Z_n(\xi)$ and $J^0$ fixes $Z_n(\eta)$ for all $n$. The corresponding degrees and indices are bounded by $[F:\Q_{11}]$. This proves Theorem B. \hfill$\square$
 
 \section{Counting lifts of a node}\label{lifts}
 We turn to Theorems C and D. All graphs in what follows are taken at $w$. For a compact curve $Y$ with sturdy reduction write $\ee_Y,\vv_Y$ for the sets of edges and vertices. Denote by $c_e$ the class of a small oriented circle at a node, and by $V_z$ the image in compact homology of the surface at $z$ with its node discs removed. We use these symbols with the coefficients indicated by the context.
 
-Here are the facts about tame covers we shall use. In a connected abelian cover of order prime to $11$ with deck group $A$, the sets above $e,z$ are transitive $A$-sets with stabilizers the images of $\langle c_e\rangle,V_z$, respectively. Orientations are immaterial for stabilizers. This is the admissible-cover description of tame specialization \cite[Theorem 1.12]{Lep}, \cite[Remark 3.5.1]{HM}. One may compute by cutting the surface along the node circles. The pieces upstairs are indexed by cosets of the images of the corresponding fundamental groups. After filling in the boundary circles, each piece covers the normalized component, with possible branching only at the nodes. Its genus is at least two by Riemann--Hurwitz. Thus none of these vertices is contracted.
+First recall how a node lifts. In a connected abelian cover of order prime to $11$ with deck group $A$, the sets above $e,z$ are transitive $A$-sets with stabilizers the images of $\langle c_e\rangle,V_z$, respectively. Orientations are immaterial for stabilizers. This is the admissible-cover description of tame specialization \cite[Theorem 1.12]{Lep}, \cite[Remark 3.5.1]{HM}. One may compute by cutting the surface along the node circles. The pieces upstairs are indexed by cosets of the images of the corresponding fundamental groups. After filling in the boundary circles, each piece covers the normalized component, with possible branching only at the nodes. Its genus is at least two by Riemann--Hurwitz. Thus none of these vertices is contracted.
 
 The same description gives the relations among the $c_e$. The oriented boundary of each piece is zero. These are all the relations, since in the homology sequence of the pair consisting of the surface and the union of the circles the relative fundamental classes are precisely the classes of the pieces. Hence the span is the edge module modulo the vertex coboundaries. A nonseparating edge has primitive class, as a circuit crossing it once lifts to a transverse curve. The handle classes of the normalized components are independent modulo the edge span, by the intersection form on each piece.
 
@@ -342,7 +344,7 @@ For instance, take two components of positive genus joined by one separating nod
 \end{tikzpicture}}\par\smallskip
 
 \intro{Removing bridges}
-Start with Lemma~\ref{common} for $\ell=3$ and require domination of the Fermat cubic $E$ with affine equation $x^3+y^3=1$ and map $x^3$. Take a sturdy characteristic pro-$3$ refinement as in \S\ref{filtration}, then the full homology cover modulo three of its \emph{compactification}. Denote the result by $C$. It is regular and $P$-stable, which suffices from now on. Displacement persists by transfer and compactness, with a possibly larger $r$.
+Start with Lemma~\ref{common} for $\ell=3$ and require domination of the Fermat cubic $E$ with affine equation $x^3+y^3=1$ and map $x^3$. Take a sturdy characteristic pro-$3$ refinement as in \S\ref{filtration}. Forgetting the cusp markings contracts no component, since each has genus at least two. Now take the full homology cover modulo three of the compactification. Denote the result by $C$. It is regular and $P$-stable, which suffices from now on. Displacement persists by transfer and compactness, with a possibly larger $r$.
 
 Every edge upstairs lies on a circuit. For an edge joining distinct vertices choose one nonzero handle translation at each endpoint. Each fixes that endpoint and moves the opposite one, by independence of the two handle spaces. The edge, its two translates and its translate by their sum form a quadrilateral. For a loop the two lifted endpoints have the same stabilizer since the deck group is abelian. A handle translation gives a parallel edge if the lift is not already a loop.
 
@@ -352,11 +354,11 @@ Put $g=g(\cl C)$, $d=|D|$ for $D=\Deck(C/X)$, $s=|\ee_C|$, $h=|\vv_C|$. Let $m=3
  A=A_3\times B_j,\qquad A_3=H_1(\cl C,\Z/m),\qquad
  1\longrightarrow A\longrightarrow Q=\Deck(Y/X)\longrightarrow D\longrightarrow1 ,
 \]
-where $B_j$ is the actual image in $H_1(E,\Z/5^j)$. The product is direct by coprimality. Transfer gives $|B_j|\to\infty$. The Fermat covering is the full abelian covering of $X$ of exponent three. Its compact homology kernels are therefore preserved by $P$, as are their inverse images on $C$. This proves regularity and $P$-stability of $Y$.
+where $B_j$ is the actual image in $H_1(E,\Z/5^j)$. The product is direct by coprimality. Transfer gives $|B_j|\to\infty$. The Fermat covering is the full abelian covering of $X$ of exponent three. Its compact homology kernels are therefore preserved by $P$, as are their inverse images on $C$. This proves regularity and $P$-stability of $Y$. Tameness is needed only for the successive covers over $C$ and $Y$, of degrees supported on $\{3,5\}$ and $\{2\}$ respectively. The degree over $X$ may be divisible by $11$.
 
-The Fermat cubic has good reduction at eleven, so every node circle dies in its $5$-adic homology by (1). Each edge stabilizer $L_e$ in $A$ consequently has order exactly $m$, lying entirely in $A_3$. Each vertex stabilizer has order at least $m^4$ from its handles. Set $N=|A|/m$, $l=|\vv_Y|$. Thus
+The Fermat cubic has good reduction at eleven, so every node circle dies in its $5$-adic homology by (1). Each edge stabilizer $L_e$ in $A$ consequently has order exactly $m$, lying entirely in $A_3$. Each vertex stabilizer has order at least $m^4$ from its handles. Set $N=\frac{|A|}{m}$, $N_0=|\vv_Y|$. Thus
 \begin{equation}
-          |\ee_Y|=sN,\qquad l\le hN/m^3,\qquad D_j=dmN .           \tag{7}
+          |\ee_Y|=sN,\qquad N_0\le \frac{hN}{m^3},\qquad D_j=dmN .           \tag{7}
 \end{equation}
 The auxiliary elliptic curve serves just one purpose. It lets the degree tend to infinity while each node stabilizer stays of order $m$. In particular $N$ grows linearly with $D_j$.
 
@@ -367,23 +369,23 @@ As the two spans downstairs have the same order modulo $3^r$ and are unequal, so
 \begin{equation}
                    |L\cap L'|\le 3^r .                             \tag{8}
 \end{equation}
-Indeed, project a generator of $L$ to the quotient of the $3$-adic lattice by the saturated transported span. It has some coordinate of valuation less than $r$. Its order modulo $m$ is therefore at least $m/3^r$. The same argument works in the reverse direction.
+Indeed, lift a generator of $L$ to the original node class and project it to the quotient of the $3$-adic lattice by the saturated transported span. It has some coordinate of valuation less than $r$. Its order modulo $m$ is therefore at least $\frac{m}{3^r}$. The same argument works in the reverse direction.
 
 Over $\cl\F_2$ the $A$-module on the selected orbit of edges has each character trivial on $L$ once. Of these $N$ characters at most
 \[
-               |A|/|L+L'|\le 3^rN/m
+               \frac{|A|}{|L+L'|}\le \frac{3^rN}{m}
 \]
 are trivial on any \emph{specified} $L'$. We write $A$ additively. Semisimplicity is available since $|A|$ is odd.
 
 \begin{lemma}[Two consequences of the count]\label{support}
-Put $q_0=l+s3^rN/m$. For each $a$ the following assertions hold.
+Put $q_0=N_0+\frac{s3^rN}{m}$. For each $a$ the following assertions hold.
 \begin{enumerate}
 \item[(i)] Given the evaluations of a uniform binary character on all transported edges and on all other original edges, its evaluations on the selected orbit are uniform on an affine space of codimension at most $q_0$ in $\F_2^N$.
 \item[(ii)] At least $N-q_0$ distinct $A$-characters occur in the span of the original edge classes and are absent from the span of the transported ones.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Start with the $N$ characters of the chosen permutation module. Discard \emph{every} character appearing in any transported edge module. The count above discards at most $s3^rN/m$. Before imposing the vertex relations the original orbit modules form a direct sum. Modulo the other original orbits, at most $l$ dimensions of our remaining subspace can be lost to these relations. Since the selected module is multiplicity free, at least $N-q_0$ distinct characters survive in the original span and none occurs in the transported span. This proves (ii).
+Start with the $N$ characters of the chosen permutation module. Discard \emph{every} character appearing in any transported edge module. The count above discards at most $\frac{s3^rN}{m}$. Before imposing the vertex relations the original orbit modules form a direct sum. Modulo the other original orbits, at most $N_0$ dimensions of our remaining subspace can be lost to these relations. Since the selected module is multiplicity free, at least $N-q_0$ distinct characters survive in the original span and none occurs in the transported span. This proves (ii).
 
 The same subspace survives upon further quotient by the transported classes, since the supports are disjoint. Thus the rank of the evaluation map on the annihilator of all revealed classes is at least $N-q_0$. Scalar extension does not change it. Uniform measure on a fibre of a linear map pushes forward uniformly on its affine image, giving (i).
 \end{proof}
@@ -395,14 +397,14 @@ We prove Theorem C. Write
   R:V\longrightarrow\F_2^{\ee_Y},\quad
   \chi\longmapsto(\chi(c_e))_{e\in\ee_Y},\qquad W=\ker R.
 \]
-The entire map $R$ is $Q$-equivariant. This is the reason for keeping \emph{all} the edges, even though a single orbit sufficed for Lemma~\ref{support}. A deck transformation over $X$ may move that orbit to another one.
+Why keep \emph{all} the edges when one orbit sufficed in Lemma~\ref{support}? A deck transformation over $X$ may take that orbit to another one. By uniqueness it extends to the stable model and permutes the nodes. Orientation signs disappear over $\F_2$, so the full map $R$ is $Q$-equivariant.
 
 \intro{Where the random matrices come from}
-Call a character of $A$ free if its stabilizer under $D=Q/A$ is trivial. Of the characters counted in Lemma~\ref{support}(ii), at most $O_C(N/m)$ fail to be free. Indeed, for $1\ne\tau\in D$, the invariant space on $H^1(\cl C,\Q_3)$ has dimension $2g(\cl C/\langle\tau\rangle)\le2g-2$ by transfer and Riemann--Hurwitz. The elementary divisors of $\tau-1$ on the fixed lattice bound the number of fixed characters on $A_3$ by $O_C(m^{2g-2})$, even if $3$ divides the order of $\tau$. Multiply by $|B_j|$ and sum over $\tau$.
+Call a character of $A$ free if its stabilizer under $D=Q/A$ is trivial. Of the characters counted in Lemma~\ref{support}(ii), at most $O_C\!\left(\frac{N}{m}\right)$ fail to be free. Indeed, for $1\ne\tau\in D$, the invariant space on $H^1(\cl C,\Q_3)$ has dimension $2g(\cl C/\langle\tau\rangle)\le2g-2$ by transfer and Riemann--Hurwitz. The elementary divisors of $\tau-1$ on the fixed lattice bound the number of fixed characters on $A_3$ by $O_C(m^{2g-2})$, even if $3$ divides the order of $\tau$. Multiply by $|B_j|$ and sum over $\tau$.
 
 Over $\cl\F_2$, a free $D$-orbit of characters gives a full matrix algebra of size $d$ in the group algebra of $Q$. To see this, take the idempotent of one character. Its corner is one-dimensional, since only elements of $A$ fix the character. Translate this idempotent by $d$ coset representatives $u_i$. If $e$ is the initial idempotent, the $u_i e u_j^{-1}$ are matrix units spanning the orbit summand. In particular we need neither a splitting of $Q\to D$ nor odd order of $D$.
 
-Group these orbits into orbits under squaring of characters. If $f$ geometric blocks occur together, descent gives
+Squaring characters permutes the free $D$-orbits. If $f$ geometric blocks occur together, descent gives
 \[
                          \operatorname{Mat}_d(\F_{2^f}).
 \]
@@ -414,14 +416,14 @@ On each of these summands the multiplicity in $V$ is exactly
 \]
 For the equality, lift a cell decomposition with one face, $2g$ one-cells and one vertex from $\cl C$ to $\cl Y$. In any nontrivial $A$-character the zeroth and second cohomologies vanish, so the Euler characteristic gives $2g-2$. For the inequality, let $e_0,e_1,e_\infty$ be the three ramification indices of $C\to X$ at the omitted points. Then
 \[
-                 2g-2=d(1-e_0^{-1}-e_1^{-1}-e_\infty^{-1}).
+                 2g-2=d\left(1-\frac{1}{e_0}-\frac{1}{e_1}-\frac{1}{e_\infty}\right).
 \]
-The strict inequality in (9) will allow us to choose the place last.
+This is where the three branch points enter the estimate. The matrices below have $d$ rows but only $r_0$ columns. A prescribed nonzero vector is unlikely to lie in its column space, even if we choose the coefficients after seeing the matrix.
 
 \intro{One prescribed list of edge values}
-Fix an automorphism $\alpha$ of $Q$ induced by a correction $a=\sigma^{-1}v$. Take the free characters in Lemma~\ref{support}(ii), passing to their inverses for the dual action. The property of occurring in one span and being absent from the other is stable under $D$ and squaring. Take all the resulting blocks. Together they account for at least $N/2$ characters once $m$ is sufficiently large, independently of $j$ and $\sigma$.
+Fix an automorphism $\alpha$ of $Q$ induced by a correction $a=\sigma^{-1}v$. Take the free characters in Lemma~\ref{support}(ii), passing to their inverses for the dual action. The property of occurring in one span and being absent from the other is stable under $D$ and squaring. Take all the resulting blocks. Together they account for at least $\frac{N}{2}$ characters once $m$ is sufficiently large, independently of $j$ and $\sigma$.
 
-On each such target block the map $R$ is nonzero and the transported space $aW$ is the entire block of $V$. Indeed $R$ is dual to the map sending edges to their classes, and $aW$ annihilates the transported classes. This description uses only $\alpha$, since the transported edge \emph{support} is obtained by permuting the original characters. On the corresponding source blocks a uniform member of $W$ therefore has independent uniform coordinates.
+On each selected target block $R$ is nonzero and the projection of $aW$ onto the block is surjective. Indeed $R$ is dual to the map sending edges to their classes, and $aW$ annihilates the transported classes. This description uses only $\alpha$, since the transported edge \emph{support} is obtained by permuting the original characters. The block idempotents preserve $W$ and $aW$. The selected projections are therefore jointly surjective, and a uniform member of $W$ has independent uniform coordinates on the corresponding source blocks.
 
 Fix one transport $a_0$ inducing $\alpha$. Every other such transport differs from it by a $Q$-linear automorphism on the target. In a block with $q=2^f$, write the component of $a_0\chi$ as a $d$ by $r_0$ matrix $M$ over $\F_q$, with $Q$ acting on the left. The automorphism acts on the right by an invertible matrix. Choose one nonzero projection of the output of $R$ onto a simple constituent. For \emph{any} prescribed edge word its projection is a fixed vector $y\in\F_q^d$. Thus a necessary condition for some such transport to give that word is
 \[
@@ -432,45 +434,69 @@ For a fixed $x\ne0$, even when $y=0$, the probability is $q^{-d}$. Allowing all 
           2^{-(d-r_0)\sum f}\le 2^{-\kappa N},\qquad
                     \kappa=\frac{d-r_0}{2d}>0 .                   \tag{10}
 \end{equation}
-No independence between the possible transports has been used.
+The estimate is uniform over all transports inducing $\alpha$.
 
 \intro{Short words and maximal covers}
 There are at most $|Q|^2$ choices for $\alpha$, since $Q$ is two-generated. For an integer $K>1$ give each zero of a binary word weight $K$ and each one weight $1$. Summing the products of the weights over all $sN$ positions gives $(K+1)^{sN}$. Hence the number of words with at most $\delta N$ ones is bounded by
 \[
-                   (1+1/K)^{sN}K^{\delta N}.
+                   \left(1+\frac{1}{K}\right)^{sN}K^{\delta N}.
 \]
-Choose $K$ large and then $\delta>0$ small so that this is at most $2^{\kappa N/3}$.
+Choose $K$ large and then $\delta>0$ small so that this is at most $2^{\frac{\kappa N}{3}}$.
 
-By (6) the largest possible rank is $b_w(Y)+sN$. It is attained exactly on the members of $W$ nonzero on every $V_z$. The handle spaces are independent modulo the edges, so a uniform member of $W$ has this property with probability
+It remains to pass from a uniform character of $W$ to a uniform maximizer. In (6) each edge contributes at most one, and each vertex contributes at most zero. Equality in every term requires precisely
 \[
-               \prod_{z\in\vv_Y}(1-2^{-2g_z})\ge(3/4)^l ,
+             \chi\in\mathcal M
+             :=\{\eta\in W\mid \eta(V_z)\ne0\ \text{for all }z\in\vv_Y\}.
 \]
-where $g_z$ is the genus of the normalized component. In particular the maximum is attained. Conditioning on it costs at most $(4/3)^l$. Choose $m$ large enough that this is at most $2^{\kappa N/3}$ by (7). Together with (10) the probability of a short word for \emph{some} correction is at most $|Q|^2 2^{-\kappa N/3}$.
-
-Every other transported word loses at least $\delta N$ in (6). Since $Y$ is $G$-stable, the maximum over characters is the same at every place over eleven. Moreover
+The handle spaces are independent modulo the edges, so for $\chi$ uniform in $W$ we have
 \[
-               \beta(vY_\chi)=\max_{\sigma\in G} b_w(Y_{\sigma^{-1}v\chi}).
+               \Pr(\chi\in\mathcal M)=\prod_{z\in\vv_Y}(1-2^{-2g_z})\ge\left(\frac{3}{4}\right)^{N_0} ,
+\]
+where $g_z$ is the genus of the normalized component. Thus $\mathcal M$ is nonempty, its elements are nonzero, and the maximum is $b_w(Y)+sN$. Conditioning on $\mathcal M$ costs at most $\left(\frac{4}{3}\right)^{N_0}$. Choose $m$ large enough that this is at most $2^{\frac{\kappa N}{3}}$ by (7). Summing (10) over the possible automorphisms and short words, then conditioning, gives
+\[
+  \Pr\bigl(\exists\,\sigma\in G:\ \mathrm{wt}\,R(\sigma^{-1}v\chi)\le\delta N
+       \mid \chi\in\mathcal M\bigr)
+          \le |Q|^2\,2^{-\frac{\kappa N}{3}},
+\]
+where $\mathrm{wt}$ counts the ones in the word.
+
+Since $Y$ is $G$-stable, changing the place above $11$ merely permutes the characters in the maximization. Each $\chi\in\mathcal M$ therefore has $\beta(Y_\chi)=b_w(Y)+sN$. Outside the exceptional event, more than $\delta N$ edges fail to split for every correction. By (6),
+\[
+               \beta(vY_\chi)=\max_{\sigma\in G} b_w(Y_{\sigma^{-1}v\chi})\le\beta(Y_\chi)-\delta N.
 \]
 Finally $D_j=|Q|=dmN$ with $d,m$ fixed. This proves Theorem C. \hfill$\square$
 
-\newpage
 \section{Choosing the place before the cover}\label{walsh}
-To prove Theorem D put $\omega=\exp(2\pi i/3)$ and $a=\sigma^{-1}v$. We estimate the nonconstant Fourier coefficients of the pair of ranks. First allow the zero character, assigning it the value of the right side of (6).
+To prove Theorem D put $\omega=\exp\!\left(\frac{2\pi i}{3}\right)$ and $a=\sigma^{-1}v$. We estimate the nonconstant Fourier coefficients of the pair of ranks. First allow the zero character, assigning it the value of the right side of (6).
 
-Suppose the first frequency $u\in\F_3$ is nonzero. We are evaluating $\chi$ on the original list and the list transported by $a^{-1}$, since $(a\chi)(c_e)=\chi(a^{-1}c_e)$. The two directions of (8) apply unchanged to this pair by applying $a^{-1}$ and interchanging the lists. Reveal all the evaluations except those on the selected original orbit. By Lemma~\ref{support}(i) the remaining word is uniform on an affine subspace of codimension at most $q_0$. Choose a linear splitting of the evaluation map on the translation spaces and condition also on its kernel coordinate. Every vertex condition on either side is now a system of affine binary equations in the word.
+Fix a nonzero frequency pair $(u,u')\in\F_3^2$ and suppose first that $u\ne0$. Since $(a\chi)(c_e)=\chi(a^{-1}c_e)$, the lists to compare are the original one and its transport by $a^{-1}$. These are the lists in (8) after applying $a^{-1}$ and interchanging their roles. Reveal all the evaluations except those on the selected original orbit. By Lemma~\ref{support}(i) the remaining word is uniform on an affine subspace of codimension at most $q_0$. Choose a linear splitting of the evaluation map on the translation spaces. Its kernel coordinate is independent of the word. Fix this coordinate as well. Each vertex condition is now a system of affine equations in the remaining bits.
 
-For one bit $x$ the function $\omega^{u{\bf1}_{x=0}}$ has normalized Walsh coefficients $(\omega^u+1)/2$ and $(\omega^u-1)/2$, of absolute values $1/2$ and $\sqrt3/2$. Consequently every coefficient of the product on $N$ bits is at most $(\sqrt3/2)^N$ in absolute value. An affine-subspace indicator has Walsh coefficients of total absolute value at most one, by character orthogonality. Each vertex factor is $1+(\zeta-1){\bf1}_S$, with $\zeta^3=1$ and $S$ affine or empty. It costs a factor of at most three in this norm. Restricting to the conditional affine space and normalizing costs at most $2^{q_0}$. Thus for $(u,u')\ne(0,0)$,
+\newpage
+\intro{The two coefficients}
+For one bit $x$, put $f(x)=\omega^{u{\bf1}_{x=0}}$. Then
+\[
+  \widehat f(0)=\frac{\omega^u+1}{2},\qquad
+  \widehat f(1)=\frac{\omega^u-1}{2},\qquad
+  \max_b|\widehat f(b)|=\frac{\sqrt{3}}{2}.
+\]
+On $N$ bits the coefficients multiply, so their absolute values are at most $\left(\frac{\sqrt{3}}{2}\right)^N$. An affine-subspace indicator has Walsh coefficients of total absolute value at most one, by character orthogonality. Each vertex factor is $1+(\zeta-1){\bf1}_S$, with $\zeta^3=1$ and $S$ affine or empty. Multiplication by this factor convolves the coefficients with a vector of $\ell^1$-norm at most $1+|\zeta-1|\le3$. There are $2N_0$ such factors, one per vertex on each side. The affine slice has density at least $2^{-q_0}$. Multiplying by its indicator and dividing by its density thus gives
 \begin{equation}
  \left|\mathbb E_\chi\,
      \omega^{u b_w(Y_\chi)+u'b_w(Y_{a\chi})}\right|
-         \le 2^{q_0}3^{2l}(\sqrt3/2)^N .                          \tag{11}
+         \le 2^{q_0}3^{2N_0}\left(\frac{\sqrt{3}}{2}\right)^N .                          \tag{11}
 \end{equation}
-If $u=0$, select the orbit on the other side. The estimate holds after averaging out all the revealed data.
+For $u=0$ we have $u'\ne0$ and use the orbit on the other side. Averaging over the revealed data preserves the bound.
 
-By (7), $q_0/N\le h/m^3+s3^r/m$. Increase the fixed $m$ once more so that (11) decays exponentially in $N$. Removing the zero character costs $O(2^{-2g(\cl Y)})$, exponentially small by Riemann--Hurwitz for $\cl Y\to\cl C$. Fourier inversion on $\F_3^2$ proves Theorem D. \hfill$\square$
+By (7) the logarithm of the right side of (11), divided by $N$, is at most
+\[
+  \log\!\left(\frac{\sqrt{3}}{2}\right)
+   +\left(\frac{h}{m^3}+\frac{s3^r}{m}\right)\log 2
+   +\frac{2h}{m^3}\log 3 .
+\]
+Choose $m$ large enough for this number to be negative and for the estimates of \S\ref{extreme} to hold. This single choice works for all $j$. Removing the zero character costs $O(2^{-2g(\cl Y)})$, exponentially small by Riemann--Hurwitz for $\cl Y\to\cl C$. Fourier inversion on $\F_3^2$ proves Theorem D. \hfill$\square$
 
 \section{A sequence independent of the element}\label{end}
-So far we have chosen the curves after being given $v$. We can reverse this order too.
+We chose $v$ first and then constructed a double cover. The uniformity in (10) allows us to reverse the order.
 
 \begin{single}[One sequence]
 Assume (L) at $11$. There is a sequence of diagrams
@@ -479,44 +505,45 @@ $Z_i\to Y_i\to X$ with $Y_i$ regular and $P$-stable, $Z_i$ an unramified double 
        v\in G \quad\Longleftrightarrow\quad
        \beta(vZ_i)=\beta(Z_i)\ \text{for infinitely many }i .
 \]
-In fact equality holds for all $i$ in the arithmetic case. Otherwise the difference $\beta(Z_i)-\beta(vZ_i)$ tends to infinity.
+For $v\in G$ equality holds for all $i$. Otherwise $\beta(Z_i)-\beta(vZ_i)\to\infty$.
 \end{single}
 \begin{proof}
-Choose open normal subgroups $N_i$ decreasing to $1$ in $P$. They exist since $\Pi$ is finitely generated and the based action is faithful. Put $K_i=P-GN_i$. Lemma~\ref{common} works simultaneously for the compact set $K_i$, by applying the same compactness argument to $K_i\times G$. Require the common cover to dominate $Z_{i-1}$ when $i>1$.
+Choose open normal subgroups $N_i$ decreasing to $1$ in $P$. They exist since $\Pi$ is finitely generated and the based action is faithful. Put $K_i=P\setminus GN_i$. Lemma~\ref{common} works simultaneously for the compact set $K_i$, by applying the same compactness argument to $K_i\times G$. Require the common cover to dominate $Z_{i-1}$ when $i>1$.
 
 In the proof of Theorem C the union was already taken over \emph{all} induced automorphisms of $Q$ occurring in the comparison. The bound $|Q|^2$ is unchanged when we allow $v$ to vary in $K_i$. Thus one can choose a level and a single maximizing character with loss at least $i$ for every $v\in K_i$. If $K_i$ is empty just take any sufficiently deep characteristic cover and a maximizing double cover. Every $v$ outside $G$ belongs to all sufficiently late $K_i$.
 \end{proof}
 
 \newpage
 \section*{The remaining question}
-The sequence of \S\ref{end} is chosen by compactness. What can one ask on a tower fixed in advance? Let $\omega$ be a primitive cube root of unity. For a $P$-stable regular dessin $Y$ of compact genus at least two put
+The choice in \S\ref{end} uses compactness. What can we ask of the defining relations of $P$ on a given tower? Let $\omega$ be a primitive cube root of unity. For a $P$-stable regular dessin $Y$ of compact genus at least two put
 \[
  \mathcal B_Y(v)=\max_{\sigma\in G}
    \left|\mathbb E_{\chi\ne0}\,
    \omega^{b_w(Y_\chi)-b_w(\sigma^{-1}vY_\chi)}\right|.
 \]
-If $v\in G$, take $\sigma=v$. The average is one on every cover. If $v\notin G$, Theorem D gives a tower of \S\ref{lifts} and a $c>0$ for which $\mathcal B_{Y_j}(v)\le e^{-cD_j}$ for all sufficiently large $j$. Thus the following question suffices for global arithmeticity.
+If $v\in G$, take $\sigma=v$. The average is one on every cover. If $v\notin G$, Theorem D gives a tower of \S\ref{lifts} and a $c>0$ for which $\mathcal B_{Y_j}(v)\le e^{-cD_j}$ for all sufficiently large $j$. An affirmative answer to the following question would therefore imply $P=G$.
 
 \smallskip\noindent\emph{Given $v\in P$ and any tower of \S\ref{lifts}, does every $\varepsilon>0$ admit arbitrarily large $j$ for which}
 \[
                          \mathcal B_{Y_j}(v)\ge e^{-\varepsilon D_j}\,?
 \]
 
-Alternatively one may ask for a subexponential lower bound on the fraction of $b_w$-maximizers whose $\beta$ is preserved. Theorem C gives the same conclusion. In either version even a set of $v$ of positive Haar measure satisfying the test would suffice for $P=G$. Indeed $G$ would then be open, whereas Theorem A allows no finite orbit on $P/G$ other than the base point.
+One can ask the same question with $\mathcal B_{Y_j}(v)$ replaced by the fraction of $b_w$-maximizers whose $\beta$ is preserved by $v$. Theorem C gives the same implication. In either version even a set of $v$ of positive Haar measure satisfying the test would suffice for $P=G$. Indeed $G$ would then be open, whereas Theorem A allows no finite orbit on $P/G$ other than the base point.
 
 Theorem B offers a different question. Take a single primitive $\Z_3$-character on the compactification of a characteristic dessin, and let $Z_n$ be its tower. Suppose the fields of moduli of the $Z_n$ have bounded local degrees at the restrictions of $w$. Must
 \[
                        \sup_n\bigl(n-\mu(vZ_n)\bigr)=\infty
 \]
-hold for every $v\in P$? An affirmative answer would suffice. So would the corresponding assertion with ramification indices and $\rho$.
+hold for every $v\in P$? Theorem B shows that this too would suffice, as would the corresponding assertion with ramification indices and $\rho$.
 
-The missing step is to obtain even one of these bounds from the defining relations of $P$. The equality $P=G$ remains open here.
+We do not know how to obtain any of these bounds from the pentagon. The global question remains open.
 
-\medskip\noindent\textit{Acknowledgment.} GPT 6.3 greatly helped here.
+\medskip
+\noindent\textit{AI acknowledgment.} This is the product of a 5 year research effort, drastically helped by GPT 6, GPT 6.2 and finally GPT 6.3.
 
 \begin{thebibliography}{LMFDB}
 \bibitem[DDM]{DDM} T. Dokchitser, V. Dokchitser and A. Morgan,
-\href{https://arxiv.org/abs/1809.10208}{\emph{Tate module and bad reduction}}, Theorem 1.5 and Corollary 1.6.
+\href{https://arxiv.org/abs/1809.10208}{\emph{Tate module and bad reduction}}, Thm.~1.5 and Cor.~1.6.
 \bibitem[E]{Elkies} N. D. Elkies,
 \href{https://lucant.org/papers/2025/250201-Elkies.pdf\#page=4}{\emph{A Shimura--Belyi map of degree 33, and number fields with Galois group $33\mathrm{T}55=\Sigma\mathrm L_2(\F_{32})$}}, \S2.
 \bibitem[HM]{HM} Y. Hoshi and S. Mochizuki,

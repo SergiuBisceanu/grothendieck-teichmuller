@@ -192,9 +192,9 @@ By (1) there are at most three section classes. Moreover $H^1(F)\to H^1(C)$ is s
 \emph{(ii) Exclusion of $\lambda_p=1$.}
 Suppose $\lambda_p=1$. Since the action on the $p$-adic abelianization is trivial, the two characters lift to $\Z_p$-valued characters and vanish on each subgroup of order $p$. Consequently the restrictions of every positive-degree class to these subgroups agree under projection to $A$. By (1) those restrictions are jointly surjective in high degree. There is just one section class.
 
-For each meridian $w$ choose $h\in Fd$ with $hwh^{-1}=w^\lambda$. Since $h^p$ centralizes $w$, Lemma 1.1 gives $h^p=w^u$ for some $u\in\zh$. Then $\lambda u=u$. Evaluating a $\Z_p$-character taking $w$ to $1$ gives $u_p\in p\Z_p$. Hence $u/p\in\zh$ and $w^{-u/p}$ commutes with $h$. The element $w^{-u/p}h$ has order $p$ and so is $F$-conjugate to $d$.
+For each meridian $w$ choose $h\in Fd$ with $hwh^{-1}=w^\lambda$. Since $h^p$ centralizes $w$, Lemma 1.1 gives $h^p=w^u$ for some $u\in\zh$. Then $\lambda u=u$. Evaluating a $\Z_p$-character taking $w$ to $1$ gives $u_p\in p\Z_p$. Hence $\frac{u}{p}\in\zh$ and $w^{-\frac{u}{p}}$ commutes with $h$. The element $w^{-\frac{u}{p}}h$ has order $p$ and so is $F$-conjugate to $d$.
 
-Since $\lambda_p=1$, the sections just constructed centralize $w_p$. Thus $C$ contains conjugates of $x_p,y_p,z_p$. By (i), $H_1(C,\F_p)\to H_1(F,\F_p)$ is injective. The three classes sum to zero on the right, hence also on the left. Consider any open subgroup $U$ containing $C$. The three classes in $H_1(U,\F_p)$ are nonzero multiples of distinct cusp classes. Indeed, the index $e$ of the corresponding cusp is prime to $p$, since $U$ contains the pro-$p$ component of the chosen conjugate of $w$. Relative to the upstairs meridian the coefficient is $1/e$ modulo $p$.
+Since $\lambda_p=1$, the sections just constructed centralize $w_p$. Thus $C$ contains conjugates of $x_p,y_p,z_p$. By (i), $H_1(C,\F_p)\to H_1(F,\F_p)$ is injective. The three classes sum to zero on the right, hence also on the left. Consider any open subgroup $U$ containing $C$. The three classes in $H_1(U,\F_p)$ are nonzero multiples of distinct cusp classes. Indeed, the index $e$ of the corresponding cusp is prime to $p$, since $U$ contains the pro-$p$ component of the chosen conjugate of $w$. Relative to the upstairs meridian the coefficient is $\frac{1}{e}$ modulo $p$.
 
 As the only peripheral relation involves every cusp, there are exactly three cusps above the tripod. If $\lambda_q\ne1$, the $q$-adic $x$-coordinate of $C$ is zero, but the kernel of this coordinate modulo $q$ has $q+2$ cusps. Therefore $\lambda=1$. Now $C$ contains conjugates of the full meridians. The sole cusp over each base cusp has index $[F:U]$, now one. Thus $U=F$. Intersecting over $U$ gives $C=F$, contrary to faithfulness.
 
@@ -210,7 +210,7 @@ Suppose $\lambda_q=1$ for an odd prime $q$. Map $E$ to $\Z/q$ by $x\mapsto1$, $y
 
 The cover is a $q$-th power map after a change of coordinate, hence a sphere with $q+2$ punctures. Its two ramified cusps are fixed by $d$. On the other $q$ cusps $d$ commutes with the regular cyclic deck action, so it is a translation and hence trivial by oddness. Thus the action on $H_1(H,\F_2)$ is trivial, and the map to this vector space extends by sending $d$ to zero.
 
-For each upstairs meridian $v$, the corresponding cusp is fixed. Thus some $h\in Hd$ satisfies $hvh^{-1}=v^\lambda$, by taking the appropriate power of a downstairs meridian. As in (ii), $h^2=v^u$ with $\lambda u=u$. This time $u_2=0$. Both $s=v^{-u/2}h$ and $v_2s$ are involutions, since $s$ inverts the pro-$2$ component $v_2$. The differences of their images give all $q+2$ meridian classes, distinct and nonzero. Three points in characteristic two give at most three nonzero differences. This contradiction proves $\lambda=-1$.
+For each upstairs meridian $v$, the corresponding cusp is fixed. Thus some $h\in Hd$ satisfies $hvh^{-1}=v^\lambda$, by taking the appropriate power of a downstairs meridian. As in (ii), $h^2=v^u$ with $\lambda u=u$. This time $u_2=0$. Both $s=v^{-\frac{u}{2}}h$ and $v_2s$ are involutions, since $s$ inverts the pro-$2$ component $v_2$. The differences of their images give all $q+2$ meridian classes, distinct and nonzero. Three points in characteristic two give at most three nonzero differences. This contradiction proves $\lambda=-1$.
 
 Finally any nontrivial finite order must be a power of two. Order four is impossible since its square would have multiplier $-1$, which is not a square modulo four. This proves the proposition.
 \end{proof}
@@ -244,7 +244,7 @@ Its rank is at most $k-1$ since $e(\chi)([d])=0$. We claim
 \]
 For $s=td$ and $x\in C_H(s)$ we have $t\,d(x)=xt$. For an integral sign character $\psi$ this gives $\psi(x)=\psi(d(x))=-\psi(x)$, so $\psi(x)=0$. Hence a character in $\ker e$ restricts to zero on every $C_H(s)\times\langle s\rangle$.
 
-Let $\eta$ be the quotient character to $\F_2$. By (1), the cup product of this extended character with $\eta^{j-1}$ vanishes for $j$ sufficiently large. Its image in the right hand term of (2) is the class of $\chi$ in $V^d/(1+d)V$, by the periodic resolution of the cyclic group of order two. This proves (4).
+Let $\eta$ be the quotient character to $\F_2$. By (1), the cup product of this extended character with $\eta^{j-1}$ vanishes for $j$ sufficiently large. Its image in the right hand term of (2) is the class of $\chi$ in $\frac{V^d}{(1+d)V}$, by the periodic resolution of the cyclic group of order two. This proves (4).
 
 Finally $(1+d)S=0$. Thus $\rank(1+d)\le n-b$ and
 \[
@@ -425,7 +425,7 @@ Now delete $q$. We obtain the positive hexagon for $\alpha_*,\beta^\mu$. Deletin
 \begin{proof}
 This follows from \cite[Corollary D(b)]{M}. For completeness we give the boundary argument of \cite[Theorem E]{M} in this case. The full twist in arity three is the product of the full twist of a two-letter block and the double crossing of that block with the last letter. The factors commute. Hence $h$ takes this central generator to its $\mu$-th power. It induces an endomorphism of the tripod group $F$. This endomorphism takes each of the three peripheral generators to a conjugate of its $\mu$-th power, by realizing each pair as a block.
 
-Let $U$ be any open subgroup containing the image of this endomorphism. The images of $x,y,z$ lie on three distinct peripheral lines of $U$. Their respective cusp indices $e_x,e_y,e_z$ divide $\mu$ in $\widehat\Z$, so are odd. Each image gives a nonzero cusp class in $H_1(U,\F_2)$ since $\mu/e_i$ is odd. The three classes sum to zero. The only peripheral relation forces exactly three cusps. If a prime $q$ divided $\mu$, the kernel of the $x$-coordinate modulo $q$ would be such an overgroup with $q+2$ cusps. Thus $\mu$ is a unit. Each $e_i$ is now one, giving $U=F$.
+Let $U$ be any open subgroup containing the image of this endomorphism. The images of $x,y,z$ lie on three distinct peripheral lines of $U$. Their respective cusp indices $e_x,e_y,e_z$ divide $\mu$ in $\widehat\Z$, so are odd. Each image gives a nonzero cusp class in $H_1(U,\F_2)$ since $\frac{\mu}{e_i}$ is odd. The three classes sum to zero. The only peripheral relation forces exactly three cusps. If a prime $q$ divided $\mu$, the kernel of the $x$-coordinate modulo $q$ would be such an overgroup with $q+2$ cusps. Thus $\mu$ is a unit. Each $e_i$ is now one, giving $U=F$.
 
 Consequently $h$ is surjective on $F$, and is an automorphism there by finite generation. Lift across the center to obtain an automorphism on $\PB_3$. In higher arity apply the same cusp count on each forgetful fiber with \emph{all} its punctures. Its peripheral classes go to conjugates of their $\mu$-th powers by the block description in Lemma 4.3. The sum relation forces precisely those cusps, all of index one. Induct in the split pure braid sequences, starting with $\PB_2$. Isomorphisms on the vertex groups give bijections on all path sets. Hence $h\in P$ and $d=hch^{-1}$. Replacing $h$ by $hc$ if necessary gives a conjugator in $P^+$.
 \end{proof}
@@ -445,7 +445,7 @@ For $d=c$ the path in the introduction is $\gamma_0=\sigma_1\sigma_2^{-1}$ in th
 \]
 Write $D_\nu$ for (6) with the internal positive crossing replaced by its odd power $\nu$. Then $h(\gamma_0)$ is fixed by $D_\nu$. Another fixed path is
 \[
-             b_{O'}^{\,r}\,\gamma_0\,b_O^{-r},\qquad r=(1-\nu)/2 .
+             b_{O'}^{\,r}\,\gamma_0\,b_O^{-r},\qquad r=\frac{1-\nu}{2} .
 \]
 Indeed $r$ is even, so the two internal powers are loops. For an arbitrary path $w:O\to O'$ we have
 \[
