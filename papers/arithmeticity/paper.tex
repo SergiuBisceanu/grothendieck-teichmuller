@@ -8,7 +8,7 @@
 \patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \input{../folio-style.tex}
-\geometry{paperwidth=7.94in,paperheight=11.05in,top=.67in,bottom=.74in,footskip=28pt,left=.8in,right=.76in}
+\geometry{paperwidth=7.94in,paperheight=11.05in,top=.67in,bottom=.74in,footskip=28pt,left=.74in,right=.7in}
 \definecolor{crimson}{HTML}{991F37}
 \hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
 \renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
@@ -41,7 +41,8 @@
 \newtheorem*{maind}{Theorem D}
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem*{single}{Corollary}
-\raggedbottom
+\flushbottom
+\linespread{0.985}
 \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
 \title{Recognizing arithmetic elements of the profinite\\
 Grothendieck--Teichm\"uller group}
@@ -49,8 +50,9 @@ Grothendieck--Teichm\"uller group}
 \date{}
 \hypersetup{bookmarksopen=true,pdfsubject={Conditional criteria for arithmeticity via Frobenius, fields of moduli and double covers. Research draft.}}
 \begin{document}
-\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
-\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\parskip}{0pt plus .65pt}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}
 \begin{abstract}
 Assume the local arithmeticity theorem of Mochizuki and Tsujimura. A lift of Frobenius at an odd prime has just one finite orbit on the space of arithmetic cosets. At $11$ we give two ways to detect a nonarithmetic element. One uses local degrees of fields of moduli in a cyclic tower. The other uses a sequence of unramified double covers chosen independently of the element. For each cover we need only the largest toric rank above $11$.
 \end{abstract}
@@ -471,7 +473,6 @@ To prove Theorem D put $\omega=\exp\!\left(\frac{2\pi i}{3}\right)$ and $a=\sigm
 
 Fix a nonzero frequency pair $(u,u')\in\F_3^2$ and suppose first that $u\ne0$. Since $(a\chi)(c_e)=\chi(a^{-1}c_e)$, the lists to compare are the original one and its transport by $a^{-1}$. These are the lists in (8) after applying $a^{-1}$ and interchanging their roles. Reveal all the evaluations except those on the selected original orbit. By Lemma~\ref{support}(i) the remaining word is uniform on an affine subspace of codimension at most $q_0$. Choose a linear splitting of the evaluation map on the translation spaces. Its kernel coordinate is independent of the word. Fix this coordinate as well. Each vertex condition is now a system of affine equations in the remaining bits.
 
-\newpage
 \intro{The two coefficients}
 For one bit $x$, put $f(x)=\omega^{u{\bf1}_{x=0}}$. Then
 \[
@@ -513,7 +514,6 @@ Choose open normal subgroups $N_i$ decreasing to $1$ in $P$. They exist since $\
 In the proof of Theorem C the union was already taken over \emph{all} induced automorphisms of $Q$ occurring in the comparison. The bound $|Q|^2$ is unchanged when we allow $v$ to vary in $K_i$. Thus one can choose a level and a single maximizing character with loss at least $i$ for every $v\in K_i$. If $K_i$ is empty just take any sufficiently deep characteristic cover and a maximizing double cover. Every $v$ outside $G$ belongs to all sufficiently late $K_i$.
 \end{proof}
 
-\newpage
 \section*{The remaining question}
 The choice in \S\ref{end} uses compactness. What can we ask of the defining relations of $P$ on a given tower? Let $\omega$ be a primitive cube root of unity. For a $P$-stable regular dessin $Y$ of compact genus at least two put
 \[

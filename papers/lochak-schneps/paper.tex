@@ -36,7 +36,8 @@
 \newcommand{\sect}[2]{\section{#2}}
 \newtheorem*{maina}{Theorem A}
 \newtheorem*{mainb}{Theorem B}
-\raggedbottom
+\flushbottom
+\linespread{1.038}
 \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
 \title{The Lochak--Schneps torsion question for the\\
 profinite Grothendieck--Teichm\"uller group}
@@ -44,6 +45,7 @@ profinite Grothendieck--Teichm\"uller group}
 \date{}
 \hypersetup{bookmarksopen=true,pdfsubject={The torsion question of Lochak and Schneps. Research draft, 20 December 2026.}}
 \begin{document}
+\setlength{\parskip}{0pt plus .65pt}
 \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
 
@@ -253,7 +255,6 @@ Finally $(1+d)S=0$. Thus $\rank(1+d)\le n-b$ and
 Together with (3) this gives the assertion.
 \end{proof}
 
-\newpage
 \firstentry{Definition 3.2}{Incidences}
 Let $\Inc(H,d)$ be the set of $H$-conjugacy classes of pairs $(s,v)$ with $s\in Hd$, $s^2=1$, and $v$ an oriented meridian inverted by $s$. Conjugation is simultaneous. There are two forgetful maps
 \[
@@ -311,7 +312,6 @@ Thus (5) is surjective. Count its source by cusps and its target by sections. We
 where the second inequality is Lemma 3.1. Both are equalities.
 \end{proof}
 
-\newpage
 \firstentry{Corollary 3.5}{Evaluation on sections}
 \emph{Let $V=H^1(H,\F_2)$ and let $\operatorname{Map}_*$ denote the functions vanishing at $[d]$. For every $H$ as above there is a canonical isomorphism}
 \[
@@ -388,7 +388,6 @@ In each case lift the resulting fixed path in the quotient to a path upstairs. I
 
 We have thus obtained a $d$-fixed path $\alpha_*$ with the ends of $\alpha$ and a $D$-fixed path $\gamma$ in (7). Deleting any letter of $\alpha_*$ gives a straight path, by inversion on $\PB_2$. Deleting $q$ from $\gamma$ gives the crossing $\beta^\mu$ for an odd $\mu\in\widehat\Z$ since the remaining letters exchange places. Deleting $p$ gives $\beta^{-\mu}$ by (6). These statements use the identification of two-strand braids with profinite integers by signed crossing number.
 
-\newpage
 \sect{5}{The conjugator}
 \firstentry{Proposition 5.1}{The two hexagons}
 \emph{The pair $(\alpha_*,\beta^\mu)$ of Construction 4.4 defines an object-preserving endomorphism $h$ of $\PaB$ satisfying $dh=hc$.}
@@ -430,9 +429,9 @@ Let $U$ be any open subgroup containing the image of this endomorphism. The imag
 Consequently $h$ is surjective on $F$, and is an automorphism there by finite generation. Lift across the center to obtain an automorphism on $\PB_3$. In higher arity apply the same cusp count on each forgetful fiber with \emph{all} its punctures. Its peripheral classes go to conjugates of their $\mu$-th powers by the block description in Lemma 4.3. The sum relation forces precisely those cusps, all of index one. Induct in the split pure braid sequences, starting with $\PB_2$. Isomorphisms on the vertex groups give bijections on all path sets. Hence $h\in P$ and $d=hch^{-1}$. Replacing $h$ by $hc$ if necessary gives a conjugator in $P^+$.
 \end{proof}
 
-\newpage
+\par\nopagebreak[4]
 \entry{Proposition 5.3}{Uniqueness of the normalized conjugator}
-\emph{$C_P(c)=\langle c\rangle$.}
+\emph{$C_P(c)=\langle c\rangle$.}\nopagebreak[4]
 
 \begin{proof}
 We recover the centralizer theorem \cite[Proposition 4(ii)]{LS1} from the two paths. Suppose $h$ commutes with $c$. Replacing $h$ by $hc$ if necessary, take its multiplier $\nu\equiv1\bmod4$. By Lemma 4.3, $h(\alpha)=\alpha$.
