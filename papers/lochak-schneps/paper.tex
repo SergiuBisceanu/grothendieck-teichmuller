@@ -276,18 +276,37 @@ The $a$ labels are therefore affinely independent. Linear functionals on the coi
 \end{proof}
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small},line width=.52pt]
-\draw (-.98,0)--(0,1.08)--(.98,0)--cycle;
-\foreach \x/\y in {-.98/0,0/1.08,.98/0}{\fill (\x,\y) circle(1.7pt);}
-\node at (-.73,.69) {$x$}; \node at (.73,.69) {$y$};\node at (0,-.21) {$z$};
-\draw (5,.51) circle (.56);
-\draw[crimson,line width=1.02pt] (5,-.05) arc[start angle=-90,end angle=-130,radius=.56];
-\draw[crimson,line width=1.02pt] (5,-.05) arc[start angle=-90,end angle=-50,radius=.56];
-\fill (5,-.05) circle (1.7pt);
-\node at (5,.52) {$z$};
-\node[crimson] at (4.39,.04) {$0$};\node[crimson] at (5.61,.04) {$1$};
-\node at (0,-.71) {Three fixed punctures};
-\node at (5,-.71) {One fixed puncture};
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+ every node/.style={font=\small,inner sep=1pt},line width=.8pt,
+ cusp/.style={draw=crimson,line width=1.15pt},
+ section class/.style={circle,fill=diagramink,inner sep=2.1pt}]
+% Mark the edge z in all three cycles. A loop still has two ends.
+\begin{scope}
+  \draw (-.95,0)--(0,1.08)--(.95,0);
+  \draw[cusp] (-.95,0)--(.95,0);
+  \foreach \x/\y in {-.95/0,0/1.08,.95/0}
+    \node[section class] at (\x,\y) {};
+  \node at (-.73,.69) {$x$};
+  \node at (.73,.69) {$y$};
+  \node[crimson] at (0,-.22) {$z$};
+  \node at (0,-.71) {Three fixed punctures};
+\end{scope}
+\begin{scope}[xshift=4.25cm]
+  \draw (-.95,.42) .. controls (-.56,1.1) and (.56,1.1) .. (.95,.42);
+  \draw[cusp] (-.95,.42) .. controls (-.56,-.26) and (.56,-.26) .. (.95,.42);
+  \foreach \x in {-.95,.95} \node[section class] at (\x,.42) {};
+  \node at (0,1.14) {$y$};
+  \node[crimson] at (0,-.30) {$z$};
+  \node at (0,-.71) {Two fixed punctures};
+\end{scope}
+\begin{scope}[xshift=8.5cm]
+  \draw[cusp] (0,.51) circle (.56);
+  \node[section class] at (0,-.05) {};
+  \node[crimson] at (0,.52) {$z$};
+  \node at (-.51,-.14) {$0$};
+  \node at (.51,-.14) {$1$};
+  \node at (0,-.71) {One fixed puncture};
+\end{scope}
 \end{tikzpicture}
 \end{center}
 

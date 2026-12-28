@@ -326,23 +326,32 @@ For $0\ne\chi\in H^1(\cl Y,\F_2)$ each edge has one lift and has a second exactl
     \sum_{e\in\ee_Y}{\bf1}_{\chi(c_e)=0}
     -\sum_{z\in\vv_Y}{\bf1}_{\chi(V_z)=0}.                       \tag{6}
 \end{equation}
-For instance, take two components of positive genus joined by one separating node. A character nonzero on each component gives two connected pieces joined by two nodes. If it vanishes on one component, the two edges meet different lifts of that component and the graph is a tree.
+Take two components of positive genus joined by one separating node. A character nonzero on both gives two connected pieces joined by two nodes. If it vanishes on one, that component splits and the graph is a tree. The vertex labels give covering degrees.
 
-\par\medskip\noindent\makebox[\linewidth][c]{%
-\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,e/.style={draw=diagramink,line width=.75pt},
-  p/.style={circle,fill=diagramink,inner sep=2pt},every node/.style={font=\small}]
-\draw[e] (-.7,0)--(.7,0);
-\node[p] at (-.7,0){}; \node[p] at (.7,0){};
-\node at (0,-.72){$b=0$};
-\draw[->,diagramgray] (1.25,0)--(2.1,0);
-\draw[e,crimson] (2.8,0) ..controls (3.15,.62) and (4.05,.62).. (4.4,0)
-             ..controls (4.05,-.62) and (3.15,-.62).. (2.8,0);
-\node[p] at (2.8,0){}; \node[p] at (4.4,0){};
-\node at (3.6,-.72){$b=1$};
-\node[diagramgray] at (5.55,0){or};
-\draw[e] (8,.44)--(6.6,0)--(8,-.44);
-\node[p] at (6.6,0){}; \node[p] at (8,.44){}; \node[p] at (8,-.44){};
-\node at (7.4,-.72){$b=0$};
+\par\smallskip\noindent\makebox[\linewidth][c]{%
+\begin{tikzpicture}[x=1cm,y=.89cm,line cap=round,>=stealth,
+ every node/.style={font=\small,inner sep=1pt},
+ component/.style={circle,draw=diagramink,fill=white,line width=.75pt,
+                    minimum size=13pt,font=\footnotesize},
+ lift/.style={draw=crimson,line width=1.05pt}]
+% The labels give degrees of the normalized components over their images.
+\draw[diagramink,line width=.85pt] (-.88,0)--node[above=1pt] {$e$}(.88,0);
+\foreach \x in {-.88,.88} \node[component] at (\x,0) {$1$};
+\node at (0,-1.02) {$b_w(Y)=0$};
+\draw[<-,diagramgray] (1.56,0)--(2.42,0);
+\begin{scope}[xshift=4.25cm]
+  \draw[lift] (-1.08,0) ..controls (-.55,.76) and (.55,.76).. (1.08,0)
+             ..controls (.55,-.76) and (-.55,-.76).. (-1.08,0);
+  \foreach \x in {-1.08,1.08} \node[component] at (\x,0) {$2$};
+  \node at (0,-1.02) {$b_w(Y_\chi)=1$};
+\end{scope}
+\node[diagramgray] at (6.47,0) {or};
+\begin{scope}[xshift=8.7cm]
+  \draw[lift] (1,.48)--(-1,0)--(1,-.48);
+  \node[component] at (-1,0) {$2$};
+  \foreach \y in {-.48,.48} \node[component] at (1,\y) {$1$};
+  \node at (0,-1.02) {$b_w(Y_\chi)=0$};
+\end{scope}
 \end{tikzpicture}}\par\smallskip
 
 \intro{Removing bridges}
